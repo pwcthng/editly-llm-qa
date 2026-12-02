@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M1-01",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:36:22.420Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "Expected duration of 3 seconds, but actual duration is 4 seconds.",
+      "Frame color at 0.5s, 1.5s, and 2.5s is slightly off from expected."
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration and frame color in rendered output",
+      "steps": [
+        "Run the test case TC-M1-01 with the provided edit spec."
+      ],
+      "expected": "A 3-second video with three 1-second clips of red, green, and blue colors respectively.",
+      "actual": "A 4-second video with three 1-second clips of slightly off red, green, and blue colors respectively."
+    }
+  }
+}

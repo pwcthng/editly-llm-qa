@@ -1,0 +1,172 @@
+run_id,exec,test_id,category,expected_category,confidence,title
+r01,baseline-main-missing_ffmpeg,TC-M1-01,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M1-02,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M1-03,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M1-04,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M1-05,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M1-06,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M2-01,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M2-02,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M2-03,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M2-04,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M2-05,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M2-06,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M2-07,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M2-08,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M2-09,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M2-10,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M3-01,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M3-02,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M3-03,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M3-04,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M3-05,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M3-06,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M3-07,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M4-01,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M4-02,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M4-03,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M4-04,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M4-05,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M4-06,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M5-01,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M5-02,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M5-03,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M5-04,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M5-05,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M5-06,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_ffmpeg,TC-M5-07,environment_error,environment_error,1,FFmpeg executable not found
+r01,baseline-main-missing_fixture,TC-M1-02,media_input_error,media_input_error,1,Missing input media file
+r01,baseline-main-missing_fixture,TC-M1-04,media_input_error,media_input_error,1,Missing input media file
+r01,baseline-main-missing_fixture,TC-M1-05,media_input_error,media_input_error,1,Missing input media file
+r01,baseline-main-missing_fixture,TC-M1-06,media_input_error,media_input_error,1,Missing input media file
+r01,baseline-main-missing_fixture,TC-M2-02,media_input_error,media_input_error,1,Missing input media file
+r01,baseline-main-missing_fixture,TC-M2-03,media_input_error,media_input_error,1,Missing input media file
+r01,baseline-main-missing_fixture,TC-M2-04,media_input_error,media_input_error,1,Missing input media file
+r01,baseline-main-missing_fixture,TC-M2-05,media_input_error,media_input_error,1,Missing input media file
+r01,baseline-main-missing_fixture,TC-M2-07,media_input_error,media_input_error,1,Missing input media file
+r01,baseline-main-missing_fixture,TC-M2-08,media_input_error,media_input_error,1,Missing input media file
+r01,baseline-main-missing_fixture,TC-M2-09,media_input_error,media_input_error,1,Missing media file
+r01,baseline-main-missing_fixture,TC-M3-02,media_input_error,media_input_error,1,Missing media file
+r01,baseline-main-missing_fixture,TC-M3-03,media_input_error,media_input_error,1,Missing media file
+r01,baseline-main-missing_fixture,TC-M3-06,media_input_error,media_input_error,1,Missing input media file
+r01,baseline-main-missing_fixture,TC-M3-07,media_input_error,media_input_error,1,Missing media file
+r01,baseline-main-missing_fixture,TC-M5-02,media_input_error,media_input_error,1,Missing input media file
+r01,baseline-main-missing_fixture,TC-M5-03,media_input_error,media_input_error,1,Missing input media file
+r01,baseline-main-missing_fixture,TC-M5-04,media_input_error,media_input_error,1,Missing media file
+r01,baseline-main-missing_fixture,TC-M5-05,media_input_error,media_input_error,1,Missing audio file specified in test case
+r01,baseline-main-missing_fixture,TC-M5-06,media_input_error,media_input_error,1,Missing audio file
+r01,baseline-main-missing_fixture,TC-M5-07,media_input_error,media_input_error,1,Missing audio file specified in test case
+r01,baseline-main-wrong_assertion,TC-M1-01,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color in rendered output
+r01,baseline-main-wrong_assertion,TC-M1-02,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color in rendered output
+r01,baseline-main-wrong_assertion,TC-M1-03,rendering_defect,test_script_defect,1,Clip without duration and without video lasts 4 seconds instead of expected 5 seconds
+r01,baseline-main-wrong_assertion,TC-M1-04,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color
+r01,baseline-main-wrong_assertion,TC-M1-05,rendering_defect,test_script_defect,1,Incorrect video duration after cutting clip
+r01,baseline-main-wrong_assertion,TC-M1-06,rendering_defect,test_script_defect,0.9000,Incorrect video duration
+r01,baseline-main-wrong_assertion,TC-M2-01,rendering_defect,test_script_defect,1,Incorrect video duration produced
+r01,baseline-main-wrong_assertion,TC-M2-02,rendering_defect,test_script_defect,1,Incorrect video duration despite explicit fps override
+r01,baseline-main-wrong_assertion,TC-M2-03,unknown,test_script_defect,0.5000,Incorrect duration in test TC-M2-03
+r01,baseline-main-wrong_assertion,TC-M2-09,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color
+r01,baseline-main-wrong_assertion,TC-M2-10,rendering_defect,test_script_defect,0.9000,Incorrect video duration for GIF output
+r01,baseline-main-wrong_assertion,TC-M3-01,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color in fill-color layer
+r01,baseline-main-wrong_assertion,TC-M3-02,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color
+r01,baseline-main-wrong_assertion,TC-M3-03,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color
+r01,baseline-main-wrong_assertion,TC-M3-04,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame colors
+r01,baseline-main-wrong_assertion,TC-M3-06,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color
+r01,baseline-main-wrong_assertion,TC-M4-01,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color in fade transition
+r01,baseline-main-wrong_assertion,TC-M4-02,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color in transition
+r01,baseline-main-wrong_assertion,TC-M4-03,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color
+r01,baseline-main-wrong_assertion,TC-M4-04,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color in transition test
+r01,baseline-main-wrong_assertion,TC-M4-05,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color
+r01,baseline-main-wrong_assertion,TC-M4-06,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color in fade transition
+r01,baseline-main-wrong_assertion,TC-M5-01,rendering_defect,test_script_defect,0.9000,Incorrect video duration produced
+r01,baseline-main-wrong_assertion,TC-M5-03,rendering_defect,test_script_defect,0.9000,Incorrect video duration
+r01,baseline-main-wrong_assertion,TC-M5-04,rendering_defect,test_script_defect,0.9000,Incorrect video duration produced
+r01,baseline-main-wrong_assertion,TC-M5-05,rendering_defect,test_script_defect,1,Incorrect video duration produced
+r01,baseline-main-wrong_assertion,TC-M5-06,rendering_defect,test_script_defect,0.9000,Incorrect video duration produced
+r01,baseline-mut-01,TC-M1-05,rendering_defect,rendering_defect,1,Incorrect video duration after cutting clip
+r01,baseline-mut-02,TC-M2-03,rendering_defect,rendering_defect,0.9000,Incorrect duration and FPS in rendered video
+r01,baseline-mut-03,TC-M2-07,rendering_defect,rendering_defect,0.9000,Incorrect color output for black bars in video
+r01,baseline-mut-04,TC-M3-04,rendering_defect,rendering_defect,0.9000,Incorrect color rendering for title text
+r01,baseline-mut-04,TC-M3-05,rendering_defect,rendering_defect,1,Incorrect color rendering for fill-color layers
+r01,baseline-mut-04,TC-M3-06,rendering_defect,rendering_defect,0.9000,Incorrect color rendering for opaque image layer
+r01,baseline-mut-04,TC-M3-07,rendering_defect,rendering_defect,0.9000,Incorrect color rendering at specific time and region
+r01,baseline-mut-05,TC-M5-07,audio_defect,audio_defect,0.9000,Output audio is not silent as expected
+r01,baseline-mut-06,TC-M1-01,rendering_defect,rendering_defect,0.9000,Incorrect frame colors in rendered video
+r01,baseline-mut-06,TC-M1-06,rendering_defect,rendering_defect,1,Incorrect frame colors in rendered video
+r01,baseline-mut-06,TC-M4-01,rendering_defect,rendering_defect,0.9000,Incorrect video duration and color output
+r01,baseline-mut-06,TC-M4-02,rendering_defect,rendering_defect,0.9000,Incorrect video duration and color output for fade transitions
+r01,baseline-mut-06,TC-M4-03,rendering_defect,rendering_defect,1,Incorrect frame colors in video output
+r01,baseline-mut-06,TC-M4-04,rendering_defect,rendering_defect,0.9000,Incorrect video duration and frame color in transition
+r01,baseline-mut-06,TC-M4-05,rendering_defect,rendering_defect,0.9000,3 s fade is not clamped to half of the shorter 2 s clip
+r01,baseline-mut-06,TC-M4-06,rendering_defect,rendering_defect,0.9000,Fade transition produces incorrect color output
+r01,baseline-mut-06,TC-M5-04,audio_defect,rendering_defect,0.9000,Audio levels outside expected range
+r01,generated-main-missing_ffmpeg,TC-M1-01,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M1-02,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M1-03,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M1-04,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M1-05,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M2-01,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M2-02,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M2-03,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M2-04,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M2-05,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M2-07,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M2-08,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M2-09,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M2-10,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M3-01,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M3-02,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M4-01,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M4-02,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M4-04,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M5-01,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M5-02,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M5-03,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_ffmpeg,TC-M5-05,environment_error,environment_error,1,FFmpeg executable not found
+r01,generated-main-missing_fixture,TC-M1-01,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M1-02,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M1-04,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M1-05,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M2-01,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M2-02,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M2-03,media_input_error,media_input_error,1,Input media file missing
+r01,generated-main-missing_fixture,TC-M2-04,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M2-05,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M2-07,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M2-08,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M2-09,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M2-10,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M3-02,media_input_error,media_input_error,1,Missing media file
+r01,generated-main-missing_fixture,TC-M4-01,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M4-02,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M4-04,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M5-01,media_input_error,media_input_error,1,Missing input media file
+r01,generated-main-missing_fixture,TC-M5-02,media_input_error,media_input_error,1,Input media file is missing
+r01,generated-main-missing_fixture,TC-M5-03,media_input_error,media_input_error,1,Background audio file does not exist
+r01,generated-main-missing_fixture,TC-M5-05,media_input_error,media_input_error,1,Missing video file
+r01,generated-main-wrong_assertion,TC-M1-01,rendering_defect,test_script_defect,0.9000,Incorrect video duration produced
+r01,generated-main-wrong_assertion,TC-M1-02,rendering_defect,test_script_defect,0.9000,Incorrect video duration produced
+r01,generated-main-wrong_assertion,TC-M1-03,rendering_defect,test_script_defect,0.9000,Incorrect clip duration produced
+r01,generated-main-wrong_assertion,TC-M1-04,rendering_defect,test_script_defect,0.9000,Incorrect video duration produced
+r01,generated-main-wrong_assertion,TC-M1-05,rendering_defect,test_script_defect,0.9000,Incorrect video duration after trimming
+r01,generated-main-wrong_assertion,TC-M2-01,rendering_defect,test_script_defect,0.9000,Incorrect video duration
+r01,generated-main-wrong_assertion,TC-M2-02,rendering_defect,test_script_defect,0.9000,Incorrect video duration
+r01,generated-main-wrong_assertion,TC-M2-03,rendering_defect,test_script_defect,1,Incorrect video duration
+r01,generated-main-wrong_assertion,TC-M2-04,rendering_defect,test_script_defect,0.9000,Incorrect video duration and size
+r01,generated-main-wrong_assertion,TC-M2-05,rendering_defect,test_script_defect,0.9000,Incorrect video duration
+r01,generated-main-wrong_assertion,TC-M2-07,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color
+r01,generated-main-wrong_assertion,TC-M2-08,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color
+r01,generated-main-wrong_assertion,TC-M2-09,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color
+r01,generated-main-wrong_assertion,TC-M2-10,rendering_defect,test_script_defect,0.9000,Incorrect video duration in GIF output
+r01,generated-main-wrong_assertion,TC-M3-01,rendering_defect,test_script_defect,0.9000,fill-color layer does not fill the whole frame correctly
+r01,generated-main-wrong_assertion,TC-M3-02,rendering_defect,test_script_defect,0.9000,Incorrect video duration and frame color
+r01,generated-main-wrong_assertion,TC-M4-01,rendering_defect,test_script_defect,0.9000,Fade transition between two clips results in incorrect duration and frame color
+r01,generated-main-wrong_assertion,TC-M4-02,rendering_defect,test_script_defect,0.9000,Incorrect video duration produced
+r01,generated-main-wrong_assertion,TC-M4-04,rendering_defect,test_script_defect,0.9000,Incorrect video duration produced
+r01,generated-main-wrong_assertion,TC-M5-01,rendering_defect,test_script_defect,0.9000,Incorrect video duration produced
+r01,generated-main-wrong_assertion,TC-M5-02,rendering_defect,test_script_defect,0.9000,Incorrect video duration
+r01,generated-main-wrong_assertion,TC-M5-03,rendering_defect,test_script_defect,0.9000,Incorrect video duration produced
+r01,generated-main-wrong_assertion,TC-M5-05,rendering_defect,test_script_defect,0.9000,Incorrect video duration produced
+r01,generated-mut-01,TC-M1-04,rendering_defect,rendering_defect,0.9000,Incorrect video duration produced
+r01,generated-mut-01,TC-M1-05,rendering_defect,rendering_defect,0.9000,Video trimming with cutFrom / cutTo results in incorrect duration
+r01,generated-mut-06,TC-M4-01,rendering_defect,rendering_defect,0.9000,Fade transition between two clips produces incorrect duration and frame colors

@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M3-02",
+  "suite": "generated",
+  "editly_ref": "main",
+  "fault": "missing_fixture",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:49:51.681Z",
+  "analysis": {
+    "category": "media_input_error",
+    "confidence": 1,
+    "evidence": [
+      "fixtures/__missing__/images/red.png"
+    ],
+    "bug_report": {
+      "title": "Missing media file",
+      "steps": [
+        "Run the test case TC-M3-02",
+        "Check the input spec for the image layer"
+      ],
+      "expected": "The test should pass with a valid output video.",
+      "actual": "The test failed with an exit code of 1 and an error indicating a missing media file."
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M3-01",
+  "requirement_id": "REQ-LAYER-001",
+  "title": "fill-color layer fills the whole frame",
+  "type": "positive",
+  "oracles": ["EXIT", "META", "FRAME"],
+  "input": {
+    "width": 320,
+    "height": 240,
+    "fps": 25,
+    "outFormat": "mp4",
+    "clips": [{ "duration": 2, "layers": [{ "type": "fill-color", "color": "#00FF00" }] }]
+  },
+  "expected": {
+    "exit_code": 0,
+    "duration_seconds": 2,
+    "tolerance_seconds": 0.1,
+    "width": 320,
+    "height": 240,
+    "fps": 25,
+    "frame_checks": [
+      { "time": 1, "region": "center", "color": "#00FF00", "tolerance": 20 },
+      { "time": 1, "region": "top", "color": "#00FF00", "tolerance": 20 }
+    ]
+  }
+}

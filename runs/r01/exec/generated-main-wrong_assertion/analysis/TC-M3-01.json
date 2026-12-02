@@ -1,0 +1,28 @@
+{
+  "test_id": "TC-M3-01",
+  "suite": "generated",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:51:14.221Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "expected duration 2 seconds, actual 2 seconds",
+      "expected color #00FF00 at 1s, actual #00FE00 with distance 1"
+    ],
+    "bug_report": {
+      "title": "fill-color layer does not fill the whole frame correctly",
+      "steps": [
+        "Create a video with a fill-color layer of color #00FF00",
+        "Set the duration to 2 seconds",
+        "Render the video"
+      ],
+      "expected": "The video should have a green fill-color layer that fills the whole frame for the entire duration of 2 seconds",
+      "actual": "The video has a green fill-color layer that fills the whole frame for the entire duration of 2 seconds, but the color is slightly off (expected #00FF00, actual #00FE00)"
+    }
+  }
+}

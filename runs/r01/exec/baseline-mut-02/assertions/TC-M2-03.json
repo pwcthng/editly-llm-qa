@@ -1,0 +1,40 @@
+[
+  {
+    "test_id": "TC-M2-03",
+    "layer": "EXIT",
+    "name": "exit_code",
+    "expected": 0,
+    "actual": 0,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M2-03",
+    "layer": "META",
+    "name": "decodable",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M2-03",
+    "layer": "META",
+    "name": "duration",
+    "expected": {
+      "seconds": 3,
+      "tolerance": 0.1
+    },
+    "actual": 3.6,
+    "passed": false
+  },
+  {
+    "test_id": "TC-M2-03",
+    "layer": "META",
+    "name": "fps",
+    "expected": {
+      "fps": 30,
+      "tolerance": 0.01
+    },
+    "actual": 25,
+    "passed": false
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M4-03",
+  "suite": "baseline",
+  "editly_ref": "mut-06",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:25:48.652Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 1,
+    "evidence": [
+      "Frame color at 1.9s is #00FE00 instead of #FF0000",
+      "Frame color at 2.1s is #FC0000 instead of #00FF00"
+    ],
+    "bug_report": {
+      "title": "Incorrect frame colors in video output",
+      "steps": [
+        "Run the test case TC-M4-03 with the specified edit spec",
+        "Observe the output video"
+      ],
+      "expected": "The video should have a hard cut transition between two red and green clips, with no visible transition effect",
+      "actual": "The video shows a hard cut transition, but the colors at 1.9s and 2.1s are incorrect (green and red swapped)"
+    }
+  }
+}

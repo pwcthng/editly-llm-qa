@@ -1,0 +1,54 @@
+[
+  {
+    "test_id": "TC-M2-01",
+    "layer": "EXIT",
+    "name": "exit_code",
+    "expected": 0,
+    "actual": 0,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M2-01",
+    "layer": "META",
+    "name": "decodable",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M2-01",
+    "layer": "META",
+    "name": "duration",
+    "expected": {
+      "seconds": 2,
+      "tolerance": 0.1
+    },
+    "actual": 1,
+    "passed": false
+  },
+  {
+    "test_id": "TC-M2-01",
+    "layer": "META",
+    "name": "size",
+    "expected": {
+      "width": 640,
+      "height": 360
+    },
+    "actual": {
+      "width": 640,
+      "height": 360
+    },
+    "passed": true
+  },
+  {
+    "test_id": "TC-M2-01",
+    "layer": "META",
+    "name": "fps",
+    "expected": {
+      "fps": 25,
+      "tolerance": 0.01
+    },
+    "actual": 25,
+    "passed": true
+  }
+]

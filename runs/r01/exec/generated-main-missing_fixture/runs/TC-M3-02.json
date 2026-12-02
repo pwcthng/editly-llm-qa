@@ -1,0 +1,14 @@
+{
+  "test_id": "TC-M3-02",
+  "exit_code": 1,
+  "stdout": "ffmpeg version 5.1.9\nffprobe version 5.1.9\n",
+  "stderr": "Caught error AssertionError [ERR_ASSERTION]: File does not exist fixtures/__missing__/images/red.png\n    at assertFileValid (file:///app/editly/dist/index.js:758:3)\n    at async handleLayer (file:///app/editly/dist/index.js:1694:7)\n    at async file:///app/editly/node_modules/p-map/index.js:209:20\n    at async pMap.concurrency (file:///app/editly/dist/index.js:1738:9)\n    at async file:///app/editly/node_modules/p-map/index.js:209:20\n    at async parseConfig (file:///app/editly/dist/index.js:1732:18)\n    at async Editly (file:///app/editly/dist/index.js:1899:37)\n    at async file:///app/editly/dist/cli.js:166:3 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n",
+  "duration_ms": 344,
+  "output_path": "/app/runs/.cache/553c31ac224a0338/out.mp4",
+  "timed_out": false,
+  "spec_path": "runs/r01/specs/TC-M3-02.json5",
+  "editly_ref": "main",
+  "editly_commit": "dc46674052eacd15ef6e0f563a58eb378b3804ad",
+  "cache_key": "553c31ac224a0338",
+  "cached": false
+}

@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M3-04",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "missing_ffmpeg",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:33:34.181Z",
+  "analysis": {
+    "category": "environment_error",
+    "confidence": 1,
+    "evidence": [
+      "ffmpeg version 5.1.9",
+      "spawn /nonexistent/ffmpeg ENOENT"
+    ],
+    "bug_report": {
+      "title": "FFmpeg executable not found",
+      "steps": [
+        "Run the Editly test case TC-M3-04",
+        "Check for the presence of the ffmpeg executable at the specified path (/nonexistent/ffmpeg)"
+      ],
+      "expected": "The ffmpeg executable should be found at the specified path and the test should complete successfully",
+      "actual": "The ffmpeg executable was not found at the specified path, causing the test to fail with an ENOENT error"
+    }
+  }
+}

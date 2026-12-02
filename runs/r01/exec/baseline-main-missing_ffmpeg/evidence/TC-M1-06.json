@@ -1,0 +1,139 @@
+{
+  "test_id": "TC-M1-06",
+  "run_id": "r01",
+  "exec": "baseline-main-missing_ffmpeg",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "missing_ffmpeg",
+  "testcase": {
+    "test_id": "TC-M1-06",
+    "requirement_id": "REQ-TIMELINE-001",
+    "title": "two video clips keep their order and total length",
+    "type": "positive",
+    "oracles": [
+      "EXIT",
+      "META",
+      "FRAME"
+    ],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "outFormat": "mp4",
+      "clips": [
+        {
+          "layers": [
+            {
+              "type": "video",
+              "fixture": "green_3s.mp4"
+            }
+          ]
+        },
+        {
+          "layers": [
+            {
+              "type": "video",
+              "fixture": "red_2s.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 5,
+      "tolerance_seconds": 0.1,
+      "frame_checks": [
+        {
+          "time": 1.5,
+          "region": "center",
+          "color": "#00FF00",
+          "tolerance": 20
+        },
+        {
+          "time": 4,
+          "region": "center",
+          "color": "#FF0000",
+          "tolerance": 20
+        }
+      ]
+    }
+  },
+  "spec": "{\n  outPath: '/app/runs/r01/exec/baseline-main-missing_ffmpeg/out/TC-M1-06.mp4',\n  width: 320,\n  height: 240,\n  fps: 25,\n  defaults: {\n    transition: null,\n  },\n  clips: [\n    {\n      layers: [\n        {\n          type: 'video',\n          path: 'fixtures/videos/green_3s.mp4',\n        },\n      ],\n    },\n    {\n      layers: [\n        {\n          type: 'video',\n          path: 'fixtures/videos/red_2s.mp4',\n        },\n      ],\n    },\n  ],\n}\n",
+  "script": null,
+  "run": {
+    "test_id": "TC-M1-06",
+    "exit_code": 1,
+    "stdout": "ffprobe version 5.1.9\n320x240 25fps\n",
+    "stderr": "WARNING: ffmpeg: ExecaError: Command failed with ENOENT: /nonexistent/ffmpeg -version\nspawn /nonexistent/ffmpeg ENOENT\n    at getFinalError (file:///app/editly/node_modules/execa/lib/return/final-error.js:6:9)\n    at makeError (file:///app/editly/node_modules/execa/lib/return/result.js:108:16)\n    at getAsyncResult (file:///app/editly/node_modules/execa/lib/methods/main-async.js:168:4)\n    at handlePromise (file:///app/editly/node_modules/execa/lib/methods/main-async.js:151:17)\n    at async testFf (file:///app/editly/dist/index.js:40:24)\n    at async configureFf (file:///app/editly/dist/index.js:53:3)\n    at async Editly (file:///app/editly/dist/index.js:1896:3)\n    at async file:///app/editly/dist/cli.js:166:3 {\n  shortMessage: 'Command failed with ENOENT: /nonexistent/ffmpeg -version\\n' +\n    'spawn /nonexistent/ffmpeg ENOENT',\n  originalMessage: 'spawn /nonexistent/ffmpeg ENOENT',\n  command: '/nonexistent/ffmpeg -version',\n  escapedCommand: '/nonexistent/ffmpeg -version',\n  cwd: '/app',\n  durationMs: 7.900209,\n  failed: true,\n  timedOut: false,\n  isCanceled: false,\n  isGracefullyCanceled: false,\n  isTerminated: false,\n  isMaxBuffer: false,\n  isForcefullyTerminated: false,\n  code: 'ENOENT',\n  stdout: '',\n  stderr: '',\n  stdio: [ undefined, '', '' ],\n  ipcOutput: [],\n  pipedFrom: [],\n  [cause]: Error: spawn /nonexistent/ffmpeg ENOENT\n      at ChildProcess._handle.onexit (node:internal/child_process:285:19)\n      at onErrorNT (node:internal/child_process:483:16)\n      at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {\n    errno: -2,\n    code: 'ENOENT',\n    syscall: 'spawn /nonexistent/ffmpeg',\n    path: '/nonexistent/ffmpeg',\n    spawnargs: [ '-version' ]\n  }\n}\nExecaError: Command failed with ENOENT: /nonexistent/ffmpeg -hide_banner -loglevel error -nostdin -i fixtures/videos/green_3s.mp4 -t 3 -vf 'fps=25,scale=320:240' -map 'v:0' -vcodec rawvideo -pix_fmt rgba -f image2pipe -\nspawn /nonexistent/ffmpeg ENOENT\n    at getFinalError (file:///app/editly/node_modules/execa/lib/return/final-error.js:6:9)\n    at makeError (file:///app/editly/node_modules/execa/lib/return/result.js:108:16)\n    at getAsyncResult (file:///app/editly/node_modules/execa/lib/methods/main-async.js:168:4)\n    at handlePromise (file:///app/editly/node_modules/execa/lib/methods/main-async.js:151:17)\n",
+    "duration_ms": 519,
+    "output_path": "/app/runs/.cache/b06a76ec886e339c/out.mp4",
+    "timed_out": false,
+    "spec_path": "/app/runs/r01/exec/baseline-main-missing_ffmpeg/specs/TC-M1-06.json5",
+    "editly_ref": "main",
+    "editly_commit": "dc46674052eacd15ef6e0f563a58eb378b3804ad",
+    "cache_key": "b06a76ec886e339c",
+    "cached": false
+  },
+  "meta": null,
+  "assertions": [
+    {
+      "test_id": "TC-M1-06",
+      "layer": "EXIT",
+      "name": "exit_code",
+      "expected": 0,
+      "actual": 1,
+      "passed": false
+    },
+    {
+      "test_id": "TC-M1-06",
+      "layer": "META",
+      "name": "decodable",
+      "expected": true,
+      "actual": null,
+      "passed": false,
+      "message": "no output file (exit_code=1)"
+    },
+    {
+      "test_id": "TC-M1-06",
+      "layer": "META",
+      "name": "duration",
+      "expected": {
+        "seconds": 5,
+        "tolerance": 0.1
+      },
+      "actual": null,
+      "passed": false,
+      "message": "no output file (exit_code=1)"
+    },
+    {
+      "test_id": "TC-M1-06",
+      "layer": "FRAME",
+      "name": "color@1.5s:center",
+      "expected": {
+        "color": "#00FF00",
+        "tolerance": 20
+      },
+      "actual": null,
+      "passed": false,
+      "message": "no output file (exit_code=1)"
+    },
+    {
+      "test_id": "TC-M1-06",
+      "layer": "FRAME",
+      "name": "color@4s:center",
+      "expected": {
+        "color": "#FF0000",
+        "tolerance": 20
+      },
+      "actual": null,
+      "passed": false,
+      "message": "no output file (exit_code=1)"
+    }
+  ],
+  "frames": [],
+  "audio": null,
+  "failure_messages": [
+    "QcAssertionError: QcAssertionError: 5 assertion(s) failed\n  [EXIT] exit_code: expected 0, actual 1\n  [META] decodable: expected true, actual null (no output file (exit_code=1))\n  [META] duration: expected {\"seconds\":5,\"tolerance\":0.1}, actual null (no output file (exit_code=1))\n  [FRAME] color@1.5s:center: expected {\"color\":\"#00FF00\",\"tolerance\":20}, actual null (no output file (exit_code=1))\n  [FRAME] color@4s:center: expected {\"color\":\"#FF0000\",\"tolerance\":20}, actual null (no output file (exit_code=1))\n    at assertAll (/app/src/validators/assert.ts:49:30)\n    at /app/tests/baseline/harness.ts:17:9\n    at file:///app/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+  ]
+}

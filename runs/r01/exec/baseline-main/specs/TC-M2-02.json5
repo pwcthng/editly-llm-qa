@@ -1,0 +1,19 @@
+{
+  outPath: '/app/runs/r01/exec/baseline-main/out/TC-M2-02.mp4',
+  width: 320,
+  height: 240,
+  fps: 30,
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      layers: [
+        {
+          type: 'video',
+          path: 'fixtures/videos/red_2s.mp4',
+        },
+      ],
+    },
+  ],
+}

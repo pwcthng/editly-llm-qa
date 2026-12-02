@@ -1,0 +1,236 @@
+{
+  "TC-M1-01": {
+    "test_id": "TC-M1-01",
+    "path": "tests/generated/r01/TC-M1-01.test.ts",
+    "original": "runs/r01/scripts/TC-M1-01.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T17:59:35.311Z"
+  },
+  "TC-M1-02": {
+    "test_id": "TC-M1-02",
+    "path": "tests/generated/r01/TC-M1-02.test.ts",
+    "original": "runs/r01/scripts/TC-M1-02.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T17:59:50.702Z"
+  },
+  "TC-M1-03": {
+    "test_id": "TC-M1-03",
+    "path": "tests/generated/r01/TC-M1-03.test.ts",
+    "original": "runs/r01/scripts/TC-M1-03.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:00:06.114Z"
+  },
+  "TC-M1-04": {
+    "test_id": "TC-M1-04",
+    "path": "tests/generated/r01/TC-M1-04.test.ts",
+    "original": "runs/r01/scripts/TC-M1-04.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:00:21.797Z"
+  },
+  "TC-M1-05": {
+    "test_id": "TC-M1-05",
+    "path": "tests/generated/r01/TC-M1-05.test.ts",
+    "original": "runs/r01/scripts/TC-M1-05.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:00:37.714Z"
+  },
+  "TC-M1-06": {
+    "test_id": "TC-M1-06",
+    "path": "tests/generated/r01/TC-M1-06.test.ts",
+    "original": "runs/r01/scripts/TC-M1-06.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:00:52.167Z"
+  },
+  "TC-M1-07": {
+    "test_id": "TC-M1-07",
+    "path": "tests/generated/r01/TC-M1-07.test.ts",
+    "original": "runs/r01/scripts/TC-M1-07.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:01:06.575Z"
+  },
+  "TC-M2-01": {
+    "test_id": "TC-M2-01",
+    "path": "tests/generated/r01/TC-M2-01.test.ts",
+    "original": "runs/r01/scripts/TC-M2-01.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:01:23.399Z"
+  },
+  "TC-M2-02": {
+    "test_id": "TC-M2-02",
+    "path": "tests/generated/r01/TC-M2-02.test.ts",
+    "original": "runs/r01/scripts/TC-M2-02.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:01:39.686Z"
+  },
+  "TC-M2-03": {
+    "test_id": "TC-M2-03",
+    "path": "tests/generated/r01/TC-M2-03.test.ts",
+    "original": "runs/r01/scripts/TC-M2-03.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:01:56.307Z"
+  },
+  "TC-M2-04": {
+    "test_id": "TC-M2-04",
+    "path": "tests/generated/r01/TC-M2-04.test.ts",
+    "original": "runs/r01/scripts/TC-M2-04.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:02:13.069Z"
+  },
+  "TC-M2-05": {
+    "test_id": "TC-M2-05",
+    "path": "tests/generated/r01/TC-M2-05.test.ts",
+    "original": "runs/r01/scripts/TC-M2-05.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:02:30.843Z"
+  },
+  "TC-M2-07": {
+    "test_id": "TC-M2-07",
+    "path": "tests/generated/r01/TC-M2-07.test.ts",
+    "original": "runs/r01/scripts/TC-M2-07.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:02:49.991Z"
+  },
+  "TC-M2-08": {
+    "test_id": "TC-M2-08",
+    "path": "tests/generated/r01/TC-M2-08.test.ts",
+    "original": "runs/r01/scripts/TC-M2-08.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:03:09.196Z"
+  },
+  "TC-M2-09": {
+    "test_id": "TC-M2-09",
+    "path": "tests/generated/r01/TC-M2-09.test.ts",
+    "original": "runs/r01/scripts/TC-M2-09.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:03:28.340Z"
+  },
+  "TC-M2-10": {
+    "test_id": "TC-M2-10",
+    "path": "tests/generated/r01/TC-M2-10.test.ts",
+    "original": "runs/r01/scripts/TC-M2-10.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:03:44.827Z"
+  },
+  "TC-M3-01": {
+    "test_id": "TC-M3-01",
+    "path": "tests/generated/r01/TC-M3-01.test.ts",
+    "original": "runs/r01/scripts/TC-M3-01.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:04:04.529Z"
+  },
+  "TC-M3-02": {
+    "test_id": "TC-M3-02",
+    "path": "tests/generated/r01/TC-M3-02.test.ts",
+    "original": "runs/r01/scripts/TC-M3-02.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:04:24.162Z"
+  },
+  "TC-M4-01": {
+    "test_id": "TC-M4-01",
+    "path": "tests/generated/r01/TC-M4-01.test.ts",
+    "original": "runs/r01/scripts/TC-M4-01.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:04:46.911Z"
+  },
+  "TC-M4-02": {
+    "test_id": "TC-M4-02",
+    "path": "tests/generated/r01/TC-M4-02.test.ts",
+    "original": "runs/r01/scripts/TC-M4-02.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:05:05.141Z"
+  },
+  "TC-M4-04": {
+    "test_id": "TC-M4-04",
+    "path": "tests/generated/r01/TC-M4-04.test.ts",
+    "original": "runs/r01/scripts/TC-M4-04.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:05:23.218Z"
+  },
+  "TC-M5-01": {
+    "test_id": "TC-M5-01",
+    "path": "tests/generated/r01/TC-M5-01.test.ts",
+    "original": "runs/r01/scripts/TC-M5-01.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:05:41.935Z"
+  },
+  "TC-M5-02": {
+    "test_id": "TC-M5-02",
+    "path": "tests/generated/r01/TC-M5-02.test.ts",
+    "original": "runs/r01/scripts/TC-M5-02.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:06:00.713Z"
+  },
+  "TC-M5-03": {
+    "test_id": "TC-M5-03",
+    "path": "tests/generated/r01/TC-M5-03.test.ts",
+    "original": "runs/r01/scripts/TC-M5-03.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:06:19.275Z"
+  },
+  "TC-M5-05": {
+    "test_id": "TC-M5-05",
+    "path": "tests/generated/r01/TC-M5-05.test.ts",
+    "original": "runs/r01/scripts/TC-M5-05.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:06:40.891Z"
+  },
+  "TC-M5-08": {
+    "test_id": "TC-M5-08",
+    "path": "tests/generated/r01/TC-M5-08.test.ts",
+    "original": "runs/r01/scripts/TC-M5-08.orig.ts",
+    "prompt_version": "script.v1",
+    "model": "qwen2.5-coder:7b",
+    "attempts": 1,
+    "generated_at": "2026-11-29T18:06:56.178Z"
+  }
+}

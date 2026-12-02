@@ -1,0 +1,28 @@
+{
+  "test_id": "TC-M3-05",
+  "suite": "baseline",
+  "editly_ref": "mut-04",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:53:27.050Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 1,
+    "evidence": [
+      "actual color #FC0000 (red) instead of expected #00FF00 (green)",
+      "tolerance exceeded by 255"
+    ],
+    "bug_report": {
+      "title": "Incorrect color rendering for fill-color layers",
+      "steps": [
+        "Create a video with two fill-color layers",
+        "Set the first layer to red (#FF0000)",
+        "Set the second layer to green (#00FF00)",
+        "Render the video"
+      ],
+      "expected": "The green layer should be on top and visible in the center and top regions of the video",
+      "actual": "The red layer is visible in the center and top regions of the video instead of the green layer"
+    }
+  }
+}

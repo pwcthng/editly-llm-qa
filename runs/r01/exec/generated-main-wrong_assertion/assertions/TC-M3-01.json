@@ -1,0 +1,57 @@
+[
+  {
+    "test_id": "TC-M3-01",
+    "layer": "EXIT",
+    "name": "exit_code",
+    "expected": 0,
+    "actual": 0,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M3-01",
+    "layer": "META",
+    "name": "decodable",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M3-01",
+    "layer": "META",
+    "name": "duration",
+    "expected": {
+      "seconds": 3,
+      "tolerance": 0.1
+    },
+    "actual": 2,
+    "passed": false
+  },
+  {
+    "test_id": "TC-M3-01",
+    "layer": "META",
+    "name": "size",
+    "expected": {
+      "width": 320,
+      "height": 240
+    },
+    "actual": {
+      "width": 320,
+      "height": 240
+    },
+    "passed": true
+  },
+  {
+    "test_id": "TC-M3-01",
+    "layer": "FRAME",
+    "name": "color@1s:center",
+    "expected": {
+      "color": "#00FF00",
+      "tolerance": 20
+    },
+    "actual": {
+      "color": "#00FE00",
+      "distance": 1
+    },
+    "passed": true
+  }
+]

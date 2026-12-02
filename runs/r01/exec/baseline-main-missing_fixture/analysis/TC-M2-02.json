@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M2-02",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "missing_fixture",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:24:34.353Z",
+  "analysis": {
+    "category": "media_input_error",
+    "confidence": 1,
+    "evidence": [
+      "fixtures/__missing__/videos/red_2s.mp4: No such file or directory"
+    ],
+    "bug_report": {
+      "title": "Missing input media file",
+      "steps": [
+        "Run the test case TC-M2-02 with the specified edit spec",
+        "Expect the test to pass with an exit code of 0 and correct output metadata"
+      ],
+      "expected": "The test should pass with an exit code of 0 and the output video should have a duration of 2 seconds, a frame rate of 30 fps, and be decodable.",
+      "actual": "The test failed with an exit code of 1 and no output file was produced. The error message indicates that the input media file 'fixtures/__missing__/videos/red_2s.mp4' was not found."
+    }
+  }
+}

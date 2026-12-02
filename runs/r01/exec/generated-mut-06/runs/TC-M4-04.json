@@ -1,0 +1,14 @@
+{
+  "test_id": "TC-M4-04",
+  "exit_code": 0,
+  "stdout": "ffmpeg version 5.1.9\nffprobe version 5.1.9\n320x240 25fps\n  0%  10%  20%  30%  40%  50%  60%  70% Done with transition, switching to next transitionFromClip (1)\n 80%  90% 100% Done with transition, switching to next transitionFromClip (2)\nNo more transitionFromClip, done\n\nDone. Output file can be found at:\n/app/runs/.cache/8d1ee560ac02f448/out.mp4\n",
+  "stderr": "",
+  "duration_ms": 1620,
+  "output_path": "/app/runs/.cache/8d1ee560ac02f448/out.mp4",
+  "timed_out": false,
+  "spec_path": "runs/r01/specs/TC-M4-04.json5",
+  "editly_ref": "mut-06",
+  "editly_commit": "30a19d85bb273cfe695a67dcafb4ad8a2b976e44",
+  "cache_key": "8d1ee560ac02f448",
+  "cached": false
+}

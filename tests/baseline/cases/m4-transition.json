@@ -1,0 +1,174 @@
+[
+  {
+    "test_id": "TC-M4-01",
+    "requirement_id": "REQ-TRANSITION-001",
+    "title": "0.5 s fade overlaps two 2 s clips into 3.5 s",
+    "type": "positive",
+    "oracles": ["EXIT", "META", "FRAME"],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "clips": [
+        {
+          "duration": 2,
+          "transition": { "name": "fade", "duration": 0.5 },
+          "layers": [{ "type": "fill-color", "color": "#FF0000" }]
+        },
+        { "duration": 2, "layers": [{ "type": "fill-color", "color": "#00FF00" }] }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 3.5,
+      "frame_checks": [
+        { "time": 1, "region": "center", "color": "#FF0000" },
+        { "time": 3, "region": "center", "color": "#00FF00" }
+      ]
+    }
+  },
+  {
+    "test_id": "TC-M4-02",
+    "requirement_id": "REQ-TRANSITION-001",
+    "title": "two 0.5 s fades between three 2 s clips give 5 s",
+    "type": "positive",
+    "oracles": ["EXIT", "META", "FRAME"],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "clips": [
+        {
+          "duration": 2,
+          "transition": { "name": "fade", "duration": 0.5 },
+          "layers": [{ "type": "fill-color", "color": "#FF0000" }]
+        },
+        {
+          "duration": 2,
+          "transition": { "name": "fade", "duration": 0.5 },
+          "layers": [{ "type": "fill-color", "color": "#00FF00" }]
+        },
+        { "duration": 2, "layers": [{ "type": "fill-color", "color": "#0000FF" }] }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 5,
+      "frame_checks": [
+        { "time": 0.75, "region": "center", "color": "#FF0000" },
+        { "time": 2.5, "region": "center", "color": "#00FF00" },
+        { "time": 4.25, "region": "center", "color": "#0000FF" }
+      ]
+    }
+  },
+  {
+    "test_id": "TC-M4-03",
+    "requirement_id": "REQ-TRANSITION-002",
+    "title": "transition null concatenates clips with a hard cut",
+    "type": "positive",
+    "oracles": ["EXIT", "META", "FRAME"],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "clips": [
+        {
+          "duration": 2,
+          "transition": null,
+          "layers": [{ "type": "fill-color", "color": "#FF0000" }]
+        },
+        { "duration": 2, "layers": [{ "type": "fill-color", "color": "#00FF00" }] }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 4,
+      "frame_checks": [
+        { "time": 1.9, "region": "center", "color": "#FF0000" },
+        { "time": 2.1, "region": "center", "color": "#00FF00" }
+      ]
+    }
+  },
+  {
+    "test_id": "TC-M4-04",
+    "requirement_id": "REQ-TRANSITION-003",
+    "title": "transition on the last clip keeps the duration and the last frames",
+    "type": "boundary",
+    "oracles": ["EXIT", "META", "FRAME"],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "clips": [
+        { "duration": 2, "layers": [{ "type": "fill-color", "color": "#FF0000" }] },
+        {
+          "duration": 2,
+          "transition": { "name": "fade", "duration": 1 },
+          "layers": [{ "type": "fill-color", "color": "#00FF00" }]
+        }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 4,
+      "frame_checks": [{ "time": 3.8, "region": "center", "color": "#00FF00" }]
+    }
+  },
+  {
+    "test_id": "TC-M4-05",
+    "requirement_id": "REQ-TRANSITION-004",
+    "title": "3 s fade is clamped to half of the shorter 2 s clip",
+    "type": "boundary",
+    "oracles": ["EXIT", "META", "FRAME"],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "clips": [
+        {
+          "duration": 2,
+          "transition": { "name": "fade", "duration": 3 },
+          "layers": [{ "type": "fill-color", "color": "#FF0000" }]
+        },
+        { "duration": 4, "layers": [{ "type": "fill-color", "color": "#00FF00" }] }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 5,
+      "frame_checks": [
+        { "time": 0.5, "region": "center", "color": "#FF0000" },
+        { "time": 3, "region": "center", "color": "#00FF00" }
+      ]
+    }
+  },
+  {
+    "test_id": "TC-M4-06",
+    "requirement_id": "REQ-TRANSITION-005",
+    "title": "fade midpoint blends red and green",
+    "type": "positive",
+    "oracles": ["EXIT", "META", "FRAME"],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "clips": [
+        {
+          "duration": 2,
+          "transition": { "name": "fade", "duration": 1 },
+          "layers": [{ "type": "fill-color", "color": "#FF0000" }]
+        },
+        { "duration": 2, "layers": [{ "type": "fill-color", "color": "#00FF00" }] }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 3,
+      "frame_checks": [
+        { "time": 0.5, "region": "center", "color": "#FF0000" },
+        { "time": 1.5, "region": "center", "color": "#808000", "tolerance": 30 },
+        { "time": 2.5, "region": "center", "color": "#00FF00" }
+      ]
+    }
+  }
+]

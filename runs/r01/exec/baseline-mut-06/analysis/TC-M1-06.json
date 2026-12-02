@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M1-06",
+  "suite": "baseline",
+  "editly_ref": "mut-06",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:23:12.802Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 1,
+    "evidence": [
+      "Frame color at 1.5s is #FC0000 instead of expected #00FF00",
+      "Frame color at 4s is #00FE00 instead of expected #FF0000"
+    ],
+    "bug_report": {
+      "title": "Incorrect frame colors in rendered video",
+      "steps": [
+        "Run the test case TC-M1-06 with the provided edit spec",
+        "Observe the rendered video output"
+      ],
+      "expected": "The rendered video should have a green frame at 1.5s and a red frame at 4s",
+      "actual": "The rendered video has a red frame at 1.5s and a green frame at 4s"
+    }
+  }
+}

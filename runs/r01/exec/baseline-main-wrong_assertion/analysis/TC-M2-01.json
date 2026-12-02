@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M2-01",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:40:38.790Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 1,
+    "evidence": [
+      "expected duration: 2 seconds, actual duration: 1 second",
+      "actual duration is off by 1 second, which is outside the tolerance of 0.1 seconds"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration produced",
+      "steps": [
+        "Run the test case TC-M2-01 with the specified edit spec",
+        "Observe the output video duration"
+      ],
+      "expected": "The output video should have a duration of 2 seconds",
+      "actual": "The output video has a duration of 1 second"
+    }
+  }
+}

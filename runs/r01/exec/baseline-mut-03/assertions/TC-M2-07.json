@@ -1,0 +1,74 @@
+[
+  {
+    "test_id": "TC-M2-07",
+    "layer": "EXIT",
+    "name": "exit_code",
+    "expected": 0,
+    "actual": 0,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M2-07",
+    "layer": "META",
+    "name": "decodable",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M2-07",
+    "layer": "META",
+    "name": "size",
+    "expected": {
+      "width": 320,
+      "height": 320
+    },
+    "actual": {
+      "width": 320,
+      "height": 320
+    },
+    "passed": true
+  },
+  {
+    "test_id": "TC-M2-07",
+    "layer": "FRAME",
+    "name": "color@1s:center",
+    "expected": {
+      "color": "#FF00FF",
+      "tolerance": 20
+    },
+    "actual": {
+      "color": "#FB00FB",
+      "distance": 4
+    },
+    "passed": true
+  },
+  {
+    "test_id": "TC-M2-07",
+    "layer": "FRAME",
+    "name": "color@1s:top",
+    "expected": {
+      "color": "#000000",
+      "tolerance": 20
+    },
+    "actual": {
+      "color": "#FB00FB",
+      "distance": 251
+    },
+    "passed": false
+  },
+  {
+    "test_id": "TC-M2-07",
+    "layer": "FRAME",
+    "name": "color@1s:bottom",
+    "expected": {
+      "color": "#000000",
+      "tolerance": 20
+    },
+    "actual": {
+      "color": "#FB00FB",
+      "distance": 251
+    },
+    "passed": false
+  }
+]

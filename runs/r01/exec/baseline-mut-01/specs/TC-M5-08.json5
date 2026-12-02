@@ -1,0 +1,21 @@
+{
+  outPath: '/app/runs/r01/exec/baseline-mut-01/out/TC-M5-08.mp4',
+  width: 320,
+  height: 240,
+  fps: 25,
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      duration: 1,
+      layers: [
+        {
+          type: 'fill-color',
+          color: '#0000FF',
+        },
+      ],
+    },
+  ],
+  audioFilePath: 'fixtures/audio/does_not_exist.wav',
+}

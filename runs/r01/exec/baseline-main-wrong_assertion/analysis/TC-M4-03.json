@@ -1,0 +1,28 @@
+{
+  "test_id": "TC-M4-03",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:48:27.185Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "expected duration: 5 seconds, actual duration: 4 seconds",
+      "frame color at 1.9s is #FF0000 with tolerance 20, actual color is #FC0000 with distance 3",
+      "frame color at 2.1s is #00FF00 with tolerance 20, actual color is #00FE00 with distance 1"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration and frame color",
+      "steps": [
+        "Run the test case TC-M4-03 with the specified edit spec",
+        "Observe the output video"
+      ],
+      "expected": "A video with a duration of 5 seconds, where the first 2 seconds are red and the next 2 seconds are green",
+      "actual": "A video with a duration of 4 seconds, where the first 2 seconds are slightly off red and the next 2 seconds are slightly off green"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M5-06",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "missing_fixture",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:34:59.091Z",
+  "analysis": {
+    "category": "media_input_error",
+    "confidence": 1,
+    "evidence": [
+      "fixtures/__missing__/audio/tone_1000_2s.wav does not exist"
+    ],
+    "bug_report": {
+      "title": "Missing audio file",
+      "steps": [
+        "Run the test TC-M5-06 with the specified audio track",
+        "Expect the audio track to be processed correctly"
+      ],
+      "expected": "The test should pass with the audio track being processed correctly",
+      "actual": "The test failed due to a missing audio file"
+    }
+  }
+}

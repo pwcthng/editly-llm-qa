@@ -1,0 +1,129 @@
+{
+  "test_id": "TC-M3-02",
+  "run_id": "r01",
+  "exec": "generated-main-missing_ffmpeg",
+  "suite": "generated",
+  "editly_ref": "main",
+  "fault": "missing_ffmpeg",
+  "testcase": {
+    "test_id": "TC-M3-02",
+    "requirement_id": "REQ-LAYER-002",
+    "title": "image layer shows a still image",
+    "type": "positive",
+    "oracles": [
+      "EXIT",
+      "META",
+      "FRAME"
+    ],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "outFormat": "mp4",
+      "clips": [
+        {
+          "duration": 2,
+          "layers": [
+            {
+              "type": "image",
+              "fixture": "red.png"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 2,
+      "tolerance_seconds": 0.1,
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "frame_checks": [
+        {
+          "time": 1,
+          "region": "center",
+          "color": "#FF0000",
+          "tolerance": 20
+        }
+      ]
+    }
+  },
+  "spec": "{\n  outPath: '/app/runs/r01/out/TC-M3-02.mp4',\n  width: 320,\n  height: 240,\n  fps: 25,\n  defaults: {\n    transition: null,\n  },\n  clips: [\n    {\n      duration: 2,\n      layers: [\n        {\n          type: 'image',\n          path: 'fixtures/images/red.png',\n        },\n      ],\n    },\n  ],\n}\n",
+  "script": "import { describe, it } from \"vitest\";\nimport { runSpec } from \"../../../src/runner/index.js\";\nimport { assertAll, expectColor, expectDecodable, expectDuration, expectExit, expectSize } from \"../../../src/validators/index.js\";\n\ndescribe(\"TC-M3-02\", () => {\n  it(\"TC-M3-02 image layer shows a still image\", async () => {\n    const run = await runSpec(\"TC-M3-02\", \"runs/r01/specs/TC-M3-02.json5\");\n    await assertAll([\n      expectExit(run, 0),\n      expectDecodable(run),\n      expectDuration(run, 2, 0.1),\n      expectSize(run, 320, 240),\n      expectColor(run, 1, \"#FF0000\", { region: \"center\", tolerance: 20 }),\n    ]);\n  }, 180_000);\n});\n",
+  "run": {
+    "test_id": "TC-M3-02",
+    "exit_code": 1,
+    "stdout": "ffprobe version 5.1.9\n320x240 25fps\n",
+    "stderr": "  at async file:///app/editly/dist/cli.js:166:3 {\n  shortMessage: 'Command failed with ENOENT: /nonexistent/ffmpeg -version\\n' +\n    'spawn /nonexistent/ffmpeg ENOENT',\n  originalMessage: 'spawn /nonexistent/ffmpeg ENOENT',\n  command: '/nonexistent/ffmpeg -version',\n  escapedCommand: '/nonexistent/ffmpeg -version',\n  cwd: '/app',\n  durationMs: 7.780708,\n  failed: true,\n  timedOut: false,\n  isCanceled: false,\n  isGracefullyCanceled: false,\n  isTerminated: false,\n  isMaxBuffer: false,\n  isForcefullyTerminated: false,\n  code: 'ENOENT',\n  stdout: '',\n  stderr: '',\n  stdio: [ undefined, '', '' ],\n  ipcOutput: [],\n  pipedFrom: [],\n  [cause]: Error: spawn /nonexistent/ffmpeg ENOENT\n      at ChildProcess._handle.onexit (node:internal/child_process:285:19)\n      at onErrorNT (node:internal/child_process:483:16)\n      at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {\n    errno: -2,\n    code: 'ENOENT',\n    syscall: 'spawn /nonexistent/ffmpeg',\n    path: '/nonexistent/ffmpeg',\n    spawnargs: [ '-version' ]\n  }\n}\nCaught error ExecaError: Command failed with ENOENT: /nonexistent/ffmpeg -hide_banner -loglevel error -f rawvideo -vcodec rawvideo -pix_fmt rgba -s 320x240 -r 25 -i - -map '0:v:0' -vf 'format=yuv420p' -vcodec libx264 '-profile:v' high '-preset:v' medium -crf 18 -movflags faststart -y /app/runs/.cache/02950c69005c4da5/out.mp4\nspawn /nonexistent/ffmpeg ENOENT\n    at getFinalError (file:///app/editly/node_modules/execa/lib/return/final-error.js:6:9)\n    at makeError (file:///app/editly/node_modules/execa/lib/return/result.js:108:16)\n    at getAsyncResult (file:///app/editly/node_modules/execa/lib/methods/main-async.js:168:4)\n    at handlePromise (file:///app/editly/node_modules/execa/lib/methods/main-async.js:151:17) {\n  shortMessage: \"Command failed with ENOENT: /nonexistent/ffmpeg -hide_banner -loglevel error -f rawvideo -vcodec rawvideo -pix_fmt rgba -s 320x240 -r 25 -i - -map '0:v:0' -vf 'format=yuv420p' -vcodec libx264 '-profile:v' high '-preset:v' medium -crf 18 -movflags faststart -y /app/runs/.cache/02950c69005c4da5/out.mp4\\n\" +\n    'spawn /nonexistent/ffmpeg ENOENT',\n  originalMessage: 'spawn /nonexistent/ffmpeg ENOENT',\n  command: '/nonexistent/ffmpeg -hide_banner -loglevel error -f rawvideo -vcodec rawvideo -pix_fmt rgba -s 320x240 -r 25 -i - -map 0:v:0 -vf format=yuv420p -vcodec libx264 -profile:v high -preset:v medium -crf 18 -movflags faststart -y /app/runs/.cache/02950c69005c4da5/out.mp4',\n  escapedCommand: \"/nonexistent/ffmpeg -hide_banner -loglevel error -f rawvideo -vcodec rawvideo -pix_fmt rgba -s 320x240 -r 25 -i - -map '0:v:0' -vf 'format=yuv420p' -vcodec libx264 '-profile:v' high '-preset:v' medium -crf 18 -movflags faststart -y /app/runs/.cache/02950c69005c4da5/out.mp4\",\n  cwd: '/app',\n  durationMs: 6.364167,\n  failed: true,\n  timedOut: false,\n  isCanceled: false,\n  isGracefullyCanceled: false,\n  isTerminated: false,\n  isMaxBuffer: false,\n  isForcefullyTerminated: false,\n  code: 'ENOENT',\n  stdio: [ undefined, undefined, undefined ],\n  ipcOutput: [],\n  pipedFrom: [],\n  [cause]: Error: spawn /nonexistent/ffmpeg ENOENT\n      at ChildProcess._handle.onexit (node:internal/child_process:285:19)\n      at onErrorNT (node:internal/child_process:483:16)\n      at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {\n    errno: -2,\n    code: 'ENOENT',\n    syscall: 'spawn /nonexistent/ffmpeg',\n    path: '/nonexistent/ffmpeg',\n    spawnargs: [\n      '-hide_banner',\n      '-loglevel',\n      'error',\n      '-f',\n      'rawvideo',\n      '-vcodec',\n      'rawvideo',\n      '-pix_fmt',\n      'rgba',\n      '-s',\n      '320x240',\n      '-r',\n      '25',\n      '-i',\n      '-',\n      '-map',\n      '0:v:0',\n      '-vf',\n      'format=yuv420p',\n      '-vcodec',\n      'libx264',\n      '-profile:v',\n      'high',\n      '-preset:v',\n      'medium',\n      '-crf',\n      '18',\n      '-movflags',\n      'faststart',\n      '-y',\n      '/app/runs/.cache/02950c69005c4da5/out.mp4'\n    ]\n  }\n}\n",
+    "duration_ms": 351,
+    "output_path": "/app/runs/.cache/02950c69005c4da5/out.mp4",
+    "timed_out": false,
+    "spec_path": "runs/r01/specs/TC-M3-02.json5",
+    "editly_ref": "main",
+    "editly_commit": "dc46674052eacd15ef6e0f563a58eb378b3804ad",
+    "cache_key": "02950c69005c4da5",
+    "cached": false
+  },
+  "meta": null,
+  "assertions": [
+    {
+      "test_id": "TC-M3-02",
+      "layer": "EXIT",
+      "name": "exit_code",
+      "expected": 0,
+      "actual": 1,
+      "passed": false
+    },
+    {
+      "test_id": "TC-M3-02",
+      "layer": "META",
+      "name": "decodable",
+      "expected": true,
+      "actual": null,
+      "passed": false,
+      "message": "no output file (exit_code=1)"
+    },
+    {
+      "test_id": "TC-M3-02",
+      "layer": "META",
+      "name": "duration",
+      "expected": {
+        "seconds": 2,
+        "tolerance": 0.1
+      },
+      "actual": null,
+      "passed": false,
+      "message": "no output file (exit_code=1)"
+    },
+    {
+      "test_id": "TC-M3-02",
+      "layer": "META",
+      "name": "size",
+      "expected": {
+        "width": 320,
+        "height": 240
+      },
+      "actual": null,
+      "passed": false,
+      "message": "no output file (exit_code=1)"
+    },
+    {
+      "test_id": "TC-M3-02",
+      "layer": "FRAME",
+      "name": "color@1s:center",
+      "expected": {
+        "color": "#FF0000",
+        "tolerance": 20
+      },
+      "actual": null,
+      "passed": false,
+      "message": "no output file (exit_code=1)"
+    }
+  ],
+  "frames": [],
+  "audio": null,
+  "failure_messages": [
+    "QcAssertionError: QcAssertionError: 5 assertion(s) failed\n  [EXIT] exit_code: expected 0, actual 1\n  [META] decodable: expected true, actual null (no output file (exit_code=1))\n  [META] duration: expected {\"seconds\":2,\"tolerance\":0.1}, actual null (no output file (exit_code=1))\n  [META] size: expected {\"width\":320,\"height\":240}, actual null (no output file (exit_code=1))\n  [FRAME] color@1s:center: expected {\"color\":\"#FF0000\",\"tolerance\":20}, actual null (no output file (exit_code=1))\n    at assertAll (/app/src/validators/assert.ts:49:30)\n    at /app/tests/generated/r01/TC-M3-02.test.ts:8:5\n    at file:///app/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+  ]
+}

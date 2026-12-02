@@ -1,0 +1,20 @@
+{
+  outPath: '/app/runs/r01/exec/baseline-main-missing_fixture/out/TC-M1-02.mp4',
+  width: 320,
+  height: 240,
+  fps: 25,
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      duration: 1.5,
+      layers: [
+        {
+          type: 'video',
+          path: 'fixtures/videos/green_3s.mp4',
+        },
+      ],
+    },
+  ],
+}

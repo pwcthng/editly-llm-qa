@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M4-01",
+  "suite": "baseline",
+  "editly_ref": "mut-06",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:24:08.268Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "duration_seconds: expected 3.5, actual 4",
+      "color@1s:center: expected #FF0000, actual #00FE00",
+      "color@3s:center: expected #00FF00, actual #FC0000"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration and color output",
+      "steps": [
+        "Create an edit spec with two clips, each 2 seconds long, with a 0.5-second fade transition between them.",
+        "Run the edit spec through Editly."
+      ],
+      "expected": "The output video should be 3.5 seconds long with a smooth fade transition between the two clips. The center frame at 1 second should be red (#FF0000) and at 3 seconds should be green (#00FF00).",
+      "actual": "The output video is 4 seconds long with an abrupt color change at the transition point. The center frame at 1 second is green (#00FE00) and at 3 seconds is red (#FC0000)."
+    }
+  }
+}

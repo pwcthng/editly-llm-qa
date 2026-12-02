@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M4-05",
+  "suite": "baseline",
+  "editly_ref": "mut-06",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:27:38.193Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "duration_seconds: expected 5, actual 6",
+      "color@0.5s:center: expected #FF0000, actual #00FE00"
+    ],
+    "bug_report": {
+      "title": "3 s fade is not clamped to half of the shorter 2 s clip",
+      "steps": [
+        "Run the test case TC-M4-05 with the given edit spec",
+        "Observe the output video duration and frame colors"
+      ],
+      "expected": "The output video should have a duration of 5 seconds and the color at 0.5 seconds should be #FF0000",
+      "actual": "The output video has a duration of 6 seconds and the color at 0.5 seconds is #00FE00"
+    }
+  }
+}

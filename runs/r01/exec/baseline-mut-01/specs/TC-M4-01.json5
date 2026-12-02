@@ -1,0 +1,33 @@
+{
+  outPath: '/app/runs/r01/exec/baseline-mut-01/out/TC-M4-01.mp4',
+  width: 320,
+  height: 240,
+  fps: 25,
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      duration: 2,
+      transition: {
+        name: 'fade',
+        duration: 0.5,
+      },
+      layers: [
+        {
+          type: 'fill-color',
+          color: '#FF0000',
+        },
+      ],
+    },
+    {
+      duration: 2,
+      layers: [
+        {
+          type: 'fill-color',
+          color: '#00FF00',
+        },
+      ],
+    },
+  ],
+}

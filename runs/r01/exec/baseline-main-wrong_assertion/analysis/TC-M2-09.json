@@ -1,0 +1,28 @@
+{
+  "test_id": "TC-M2-09",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:42:49.765Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "expected duration: 2 seconds, actual duration: 1 second",
+      "frame color at 0.5s:top expected #FF00FF, actual #FD00FC",
+      "frame color at 0.5s:bottom expected #FF00FF, actual #FD00FC"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration and frame color",
+      "steps": [
+        "Run the test case TC-M2-09 with the specified edit spec",
+        "Observe the output video file"
+      ],
+      "expected": "A video file with a duration of 2 seconds and magenta color at the specified frame regions",
+      "actual": "A video file with a duration of 1 second and slightly off magenta color at the specified frame regions"
+    }
+  }
+}

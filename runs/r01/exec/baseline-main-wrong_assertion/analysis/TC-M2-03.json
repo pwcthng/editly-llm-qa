@@ -1,0 +1,28 @@
+{
+  "test_id": "TC-M2-03",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:41:53.552Z",
+  "analysis": {
+    "category": "unknown",
+    "confidence": 0.5,
+    "evidence": [
+      "The expected duration is 4 seconds, but the actual duration is 3 seconds.",
+      "The fps is correctly set to 30.",
+      "The exit code is 0, indicating successful execution."
+    ],
+    "bug_report": {
+      "title": "Incorrect duration in test TC-M2-03",
+      "steps": [
+        "Run the test TC-M2-03 with the provided spec.",
+        "Observe the output video duration."
+      ],
+      "expected": "The output video duration should be 4 seconds.",
+      "actual": "The output video duration is 3 seconds."
+    }
+  }
+}

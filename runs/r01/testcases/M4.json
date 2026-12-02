@@ -1,0 +1,263 @@
+{
+  "module": "M4",
+  "requirement_file": "requirements/REQ-TRANSITION.md",
+  "prompt_version": "testcase.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "generated_at": "2026-11-29T10:39:45.219Z",
+  "test_cases": [
+    {
+      "test_id": "TC-M4-01",
+      "requirement_id": "REQ-TRANSITION-001",
+      "title": "Fade transition between two clips",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META",
+        "FRAME"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "transition": {
+              "name": "fade",
+              "duration": 0.5
+            },
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4"
+              }
+            ]
+          },
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "green_3s.mp4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 4.5,
+        "tolerance_seconds": 0.1,
+        "width": 320,
+        "height": 240,
+        "fps": 25,
+        "frame_checks": [
+          {
+            "time": 1,
+            "region": "center",
+            "color": "#FF0000",
+            "tolerance": 20
+          },
+          {
+            "time": 3,
+            "region": "center",
+            "color": "#00FF00",
+            "tolerance": 20
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TC-M4-02",
+      "requirement_id": "REQ-TRANSITION-002",
+      "title": "Disable transition between two clips",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "transition": null,
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4"
+              }
+            ]
+          },
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "green_3s.mp4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 5,
+        "tolerance_seconds": 0.1,
+        "width": 320,
+        "height": 240,
+        "fps": 25,
+        "frame_checks": []
+      }
+    },
+    {
+      "test_id": "TC-M4-03",
+      "requirement_id": "REQ-TRANSITION-003",
+      "title": "Transition on the last clip has no effect",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4"
+              }
+            ]
+          },
+          {
+            "transition": {
+              "name": "fade",
+              "duration": 0.5
+            },
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "green_3s.mp4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 5.5,
+        "tolerance_seconds": 0.1,
+        "width": 320,
+        "height": 240,
+        "fps": 25,
+        "frame_checks": []
+      }
+    },
+    {
+      "test_id": "TC-M4-04",
+      "requirement_id": "REQ-TRANSITION-004",
+      "title": "Transition duration clamping",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "transition": {
+              "name": "fade",
+              "duration": 2
+            },
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4"
+              }
+            ]
+          },
+          {
+            "transition": {
+              "name": "fade",
+              "duration": 2
+            },
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "green_3s.mp4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 4,
+        "tolerance_seconds": 0.1,
+        "width": 320,
+        "height": 240,
+        "fps": 25,
+        "frame_checks": []
+      }
+    },
+    {
+      "test_id": "TC-M4-05",
+      "requirement_id": "REQ-TRANSITION-005",
+      "title": "Transition content at midpoint",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META",
+        "FRAME"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "transition": {
+              "name": "fade",
+              "duration": 1
+            },
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4"
+              }
+            ]
+          },
+          {
+            "transition": {
+              "name": "fade",
+              "duration": 1
+            },
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "green_3s.mp4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 4,
+        "tolerance_seconds": 0.1,
+        "width": 320,
+        "height": 240,
+        "fps": 25,
+        "frame_checks": [
+          {
+            "time": 2,
+            "region": "center",
+            "color": "#800000",
+            "tolerance": 20
+          },
+          {
+            "time": 2.5,
+            "region": "center",
+            "color": "#008000",
+            "tolerance": 20
+          }
+        ]
+      }
+    }
+  ]
+}

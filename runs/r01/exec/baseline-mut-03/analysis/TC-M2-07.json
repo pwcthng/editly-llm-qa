@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M2-07",
+  "suite": "baseline",
+  "editly_ref": "mut-03",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:21:33.099Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "actual color at 1s:top is #FB00FB instead of #000000",
+      "actual color at 1s:bottom is #FB00FB instead of #000000"
+    ],
+    "bug_report": {
+      "title": "Incorrect color output for black bars in video",
+      "steps": [
+        "Run the test case TC-M2-07 with the specified edit spec",
+        "Observe the output video"
+      ],
+      "expected": "Black bars at the top and bottom of the video",
+      "actual": "Black bars are not black, but a light magenta (#FB00FB)"
+    }
+  }
+}

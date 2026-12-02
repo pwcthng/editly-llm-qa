@@ -1,0 +1,11 @@
+node_modules
+dist
+editly
+runs
+fixtures/videos
+fixtures/images
+fixtures/audio
+fixtures/fonts
+pnpm-lock.yaml
+tests/generated
+*.md

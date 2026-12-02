@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M1-03",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:37:58.238Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 1,
+    "evidence": [
+      "expected duration: 5 seconds, actual duration: 4 seconds",
+      "exit code: 0, indicating successful execution"
+    ],
+    "bug_report": {
+      "title": "Clip without duration and without video lasts 4 seconds instead of expected 5 seconds",
+      "steps": [
+        "Run the test case TC-M1-03 with the specified edit spec",
+        "Observe the output video duration"
+      ],
+      "expected": "The output video should last 5 seconds",
+      "actual": "The output video lasts 4 seconds"
+    }
+  }
+}

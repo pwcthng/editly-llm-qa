@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M4-02",
+  "suite": "baseline",
+  "editly_ref": "mut-06",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:25:06.575Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "duration_seconds: expected 5, actual 5.48",
+      "color@0.75s:center: expected #FF0000, actual #0000FD",
+      "color@4.25s:center: expected #0000FF, actual #FC0000"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration and color output for fade transitions",
+      "steps": [
+        "Create an edit spec with three 2-second clips, each separated by a 0.5-second fade transition.",
+        "Run the test case."
+      ],
+      "expected": "The output video should have a total duration of 5 seconds, with the specified colors at the expected times.",
+      "actual": "The output video has a duration of 5.48 seconds and incorrect colors at the specified times."
+    }
+  }
+}

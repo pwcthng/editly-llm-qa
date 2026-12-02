@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M2-04",
+  "suite": "generated",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:48:34.696Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "Expected duration: 3 seconds, actual duration: 2 seconds",
+      "Expected size: 320x240, actual size: 320x240"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration and size",
+      "steps": [
+        "Run the test case 'TC-M2-04'",
+        "Observe the output video file"
+      ],
+      "expected": "A video file with a duration of 3 seconds and a resolution of 320x240",
+      "actual": "A video file with a duration of 2 seconds and a resolution of 320x240"
+    }
+  }
+}

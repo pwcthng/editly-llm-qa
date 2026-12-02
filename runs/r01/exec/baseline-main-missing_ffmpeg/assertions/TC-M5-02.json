@@ -1,0 +1,19 @@
+[
+  {
+    "test_id": "TC-M5-02",
+    "layer": "EXIT",
+    "name": "exit_code",
+    "expected": 0,
+    "actual": 1,
+    "passed": false
+  },
+  {
+    "test_id": "TC-M5-02",
+    "layer": "AUDIO",
+    "name": "has_audio",
+    "expected": false,
+    "actual": null,
+    "passed": false,
+    "message": "no output file (exit_code=1)"
+  }
+]

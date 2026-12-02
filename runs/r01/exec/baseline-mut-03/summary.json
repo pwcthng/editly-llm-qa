@@ -1,0 +1,323 @@
+{
+  "run_id": "r01",
+  "suite": "baseline",
+  "editly_ref": "mut-03",
+  "started_at": "2026-11-29T18:12:08.390Z",
+  "finished_at": "2026-11-29T18:12:38.004Z",
+  "tests": [
+    {
+      "test_id": "TC-M1-01",
+      "file": "tests/baseline/m1-timeline.test.ts",
+      "title": "M1 timeline (baseline) TC-M1-01 three 1 s color clips play in order and sum to 3 s",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M1-02",
+      "file": "tests/baseline/m1-timeline.test.ts",
+      "title": "M1 timeline (baseline) TC-M1-02 explicit clip duration cuts a longer video",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M1-03",
+      "file": "tests/baseline/m1-timeline.test.ts",
+      "title": "M1 timeline (baseline) TC-M1-03 clip without duration and without video lasts 4 s",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M1-04",
+      "file": "tests/baseline/m1-timeline.test.ts",
+      "title": "M1 timeline (baseline) TC-M1-04 clip without duration takes the length of its video",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M1-05",
+      "file": "tests/baseline/m1-timeline.test.ts",
+      "title": "M1 timeline (baseline) TC-M1-05 cutFrom 0.5 and cutTo 1.5 yield a 1 s clip",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M1-06",
+      "file": "tests/baseline/m1-timeline.test.ts",
+      "title": "M1 timeline (baseline) TC-M1-06 two video clips keep their order and total length",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M1-07",
+      "file": "tests/baseline/m1-timeline.test.ts",
+      "title": "M1 timeline (baseline) TC-M1-07 clip with empty layers is rejected",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M1-08",
+      "file": "tests/baseline/m1-timeline.test.ts",
+      "title": "M1 timeline (baseline) TC-M1-08 missing video file fails the render",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M2-01",
+      "file": "tests/baseline/m2-output.test.ts",
+      "title": "M2 output format (baseline) TC-M2-01 explicit 640x360 at 25 fps",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M2-02",
+      "file": "tests/baseline/m2-output.test.ts",
+      "title": "M2 output format (baseline) TC-M2-02 explicit fps 30 overrides a 25 fps source",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M2-03",
+      "file": "tests/baseline/m2-output.test.ts",
+      "title": "M2 output format (baseline) TC-M2-03 fps defaults to the first video (30 fps)",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M2-04",
+      "file": "tests/baseline/m2-output.test.ts",
+      "title": "M2 output format (baseline) TC-M2-04 size defaults to the first video (640x360)",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M2-05",
+      "file": "tests/baseline/m2-output.test.ts",
+      "title": "M2 output format (baseline) TC-M2-05 width 320 keeps the 16:9 aspect of the first video",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M2-06",
+      "file": "tests/baseline/m2-output.test.ts",
+      "title": "M2 output format (baseline) TC-M2-06 width only without video gives a square output",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M2-07",
+      "file": "tests/baseline/m2-output.test.ts",
+      "title": "M2 output format (baseline) TC-M2-07 contain letterboxes a wide video with black bars",
+      "status": "failed",
+      "executable": true,
+      "failure_messages": [
+        "QcAssertionError: QcAssertionError: 2 assertion(s) failed\n  [FRAME] color@1s:top: expected {\"color\":\"#000000\",\"tolerance\":20}, actual {\"color\":\"#FB00FB\",\"distance\":251}\n  [FRAME] color@1s:bottom: expected {\"color\":\"#000000\",\"tolerance\":20}, actual {\"color\":\"#FB00FB\",\"distance\":251}\n    at assertAll (/app/src/validators/assert.ts:49:30)\n    at /app/tests/baseline/harness.ts:17:9\n    at file:///app/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+      ]
+    },
+    {
+      "test_id": "TC-M2-08",
+      "file": "tests/baseline/m2-output.test.ts",
+      "title": "M2 output format (baseline) TC-M2-08 cover fills the whole frame with a wide video",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M2-09",
+      "file": "tests/baseline/m2-output.test.ts",
+      "title": "M2 output format (baseline) TC-M2-09 stretch fills the whole frame with a wide image",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M2-10",
+      "file": "tests/baseline/m2-output.test.ts",
+      "title": "M2 output format (baseline) TC-M2-10 GIF output at 160x120",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M3-01",
+      "file": "tests/baseline/m3-layer.test.ts",
+      "title": "M3 layers (baseline) TC-M3-01 fill-color layer covers the whole frame",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M3-02",
+      "file": "tests/baseline/m3-layer.test.ts",
+      "title": "M3 layers (baseline) TC-M3-02 image layer shows the still image for the clip duration",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M3-03",
+      "file": "tests/baseline/m3-layer.test.ts",
+      "title": "M3 layers (baseline) TC-M3-03 image layer with contain letterboxes a wide image",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M3-04",
+      "file": "tests/baseline/m3-layer.test.ts",
+      "title": "M3 layers (baseline) TC-M3-04 title text is drawn over a visible background",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M3-05",
+      "file": "tests/baseline/m3-layer.test.ts",
+      "title": "M3 layers (baseline) TC-M3-05 last of two fill-color layers is on top",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M3-06",
+      "file": "tests/baseline/m3-layer.test.ts",
+      "title": "M3 layers (baseline) TC-M3-06 opaque image on top hides the video and fill below it",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M3-07",
+      "file": "tests/baseline/m3-layer.test.ts",
+      "title": "M3 layers (baseline) TC-M3-07 lower layer stays visible around a letterboxed image",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M4-01",
+      "file": "tests/baseline/m4-transition.test.ts",
+      "title": "M4 transitions (baseline) TC-M4-01 0.5 s fade overlaps two 2 s clips into 3.5 s",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M4-02",
+      "file": "tests/baseline/m4-transition.test.ts",
+      "title": "M4 transitions (baseline) TC-M4-02 two 0.5 s fades between three 2 s clips give 5 s",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M4-03",
+      "file": "tests/baseline/m4-transition.test.ts",
+      "title": "M4 transitions (baseline) TC-M4-03 transition null concatenates clips with a hard cut",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M4-04",
+      "file": "tests/baseline/m4-transition.test.ts",
+      "title": "M4 transitions (baseline) TC-M4-04 transition on the last clip keeps the duration and the last frames",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M4-05",
+      "file": "tests/baseline/m4-transition.test.ts",
+      "title": "M4 transitions (baseline) TC-M4-05 3 s fade is clamped to half of the shorter 2 s clip",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M4-06",
+      "file": "tests/baseline/m4-transition.test.ts",
+      "title": "M4 transitions (baseline) TC-M4-06 fade midpoint blends red and green",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M5-01",
+      "file": "tests/baseline/m5-audio.test.ts",
+      "title": "M5 audio (baseline) TC-M5-01 color clips without audio sources have no audio stream",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M5-02",
+      "file": "tests/baseline/m5-audio.test.ts",
+      "title": "M5 audio (baseline) TC-M5-02 source audio is dropped when keepSourceAudio is off",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M5-03",
+      "file": "tests/baseline/m5-audio.test.ts",
+      "title": "M5 audio (baseline) TC-M5-03 keepSourceAudio keeps the 440 Hz tone of the video",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M5-04",
+      "file": "tests/baseline/m5-audio.test.ts",
+      "title": "M5 audio (baseline) TC-M5-04 a clip without audio is silent between clips with audio",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M5-05",
+      "file": "tests/baseline/m5-audio.test.ts",
+      "title": "M5 audio (baseline) TC-M5-05 background audio file is cut to the video duration",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M5-06",
+      "file": "tests/baseline/m5-audio.test.ts",
+      "title": "M5 audio (baseline) TC-M5-06 audio track with start 1 s is silent before its start",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M5-07",
+      "file": "tests/baseline/m5-audio.test.ts",
+      "title": "M5 audio (baseline) TC-M5-07 outputVolume 0 mutes the mixed background audio",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    },
+    {
+      "test_id": "TC-M5-08",
+      "file": "tests/baseline/m5-audio.test.ts",
+      "title": "M5 audio (baseline) TC-M5-08 missing background audio file fails the render",
+      "status": "passed",
+      "executable": true,
+      "failure_messages": []
+    }
+  ]
+}

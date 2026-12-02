@@ -1,0 +1,14 @@
+{
+  "test_id": "TC-M5-03",
+  "exit_code": 0,
+  "stdout": "ffmpeg version 5.1.9\nffprobe version 5.1.9\nExtracting audio/silence from all clips\nMixing clip audio with arbitrary audio\n320x240 25fps\n  0%  20%  40%  60%  80% 100% Done with transition, switching to next transitionFromClip (1)\nNo more transitionFromClip, done\n\nDone. Output file can be found at:\n/app/runs/.cache/ed1a0e0a2ea48253/out.mp4\n",
+  "stderr": "",
+  "duration_ms": 1054,
+  "output_path": "/app/runs/.cache/ed1a0e0a2ea48253/out.mp4",
+  "timed_out": false,
+  "spec_path": "runs/r01/specs/TC-M5-03.json5",
+  "editly_ref": "mut-05",
+  "editly_commit": "4a36e6b619d4ebf6215b95bb77c2966bf76d2351",
+  "cache_key": "ed1a0e0a2ea48253",
+  "cached": false
+}

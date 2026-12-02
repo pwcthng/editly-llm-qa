@@ -1,0 +1,10 @@
+[
+  {
+    "test_id": "TC-M1-08",
+    "layer": "EXIT",
+    "name": "exit_code",
+    "expected": 1,
+    "actual": 1,
+    "passed": true
+  }
+]

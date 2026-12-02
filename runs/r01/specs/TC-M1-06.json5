@@ -1,0 +1,11 @@
+{
+  outPath: '/app/runs/r01/out/TC-M1-06.mp4',
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      layers: [],
+    },
+  ],
+}

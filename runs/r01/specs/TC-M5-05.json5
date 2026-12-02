@@ -1,0 +1,22 @@
+{
+  outPath: '/app/runs/r01/out/TC-M5-05.mp4',
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      layers: [
+        {
+          type: 'video',
+          path: 'fixtures/videos/red_2s.mp4',
+        },
+      ],
+    },
+  ],
+  audioTracks: [
+    {
+      path: 'fixtures/audio/tone_440_5s.wav',
+      start: 1,
+    },
+  ],
+}

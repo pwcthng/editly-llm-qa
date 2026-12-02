@@ -1,0 +1,51 @@
+[
+  {
+    "test_id": "TC-M5-03",
+    "layer": "EXIT",
+    "name": "exit_code",
+    "expected": 0,
+    "actual": 0,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M5-03",
+    "layer": "META",
+    "name": "duration",
+    "expected": {
+      "seconds": 3,
+      "tolerance": 0.1
+    },
+    "actual": 2,
+    "passed": false
+  },
+  {
+    "test_id": "TC-M5-03",
+    "layer": "META",
+    "name": "fps",
+    "expected": {
+      "fps": 25,
+      "tolerance": 0.01
+    },
+    "actual": 25,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M5-03",
+    "layer": "AUDIO",
+    "name": "has_audio",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M5-03",
+    "layer": "AUDIO",
+    "name": "frequency",
+    "expected": {
+      "hz": 440,
+      "tolerance": 20
+    },
+    "actual": 441.7,
+    "passed": true
+  }
+]

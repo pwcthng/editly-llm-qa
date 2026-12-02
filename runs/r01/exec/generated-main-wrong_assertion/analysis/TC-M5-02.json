@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M5-02",
+  "suite": "generated",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:53:18.681Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "expected duration_seconds: 2, actual duration_seconds: 3",
+      "actual duration_seconds is within tolerance of expected duration_seconds"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration",
+      "steps": [
+        "Run the test case TC-M5-02 with the provided edit spec",
+        "Observe the output video duration"
+      ],
+      "expected": "The output video duration should be 2 seconds",
+      "actual": "The output video duration is 3 seconds"
+    }
+  }
+}

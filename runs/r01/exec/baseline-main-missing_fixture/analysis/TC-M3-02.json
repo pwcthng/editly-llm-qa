@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M3-02",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "missing_fixture",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:29:10.523Z",
+  "analysis": {
+    "category": "media_input_error",
+    "confidence": 1,
+    "evidence": [
+      "fixtures/__missing__/images/red.png does not exist"
+    ],
+    "bug_report": {
+      "title": "Missing media file",
+      "steps": [
+        "Run the test TC-M3-02 with the specified edit spec",
+        "Expect the test to pass as the image layer should show the still image for the clip duration"
+      ],
+      "expected": "The test should pass with an exit code of 0 and the output video should have a duration of 1.5 seconds with the red image layer visible throughout",
+      "actual": "The test failed with an exit code of 1 and no output file was produced. The error message indicates that the file 'fixtures/__missing__/images/red.png' does not exist"
+    }
+  }
+}

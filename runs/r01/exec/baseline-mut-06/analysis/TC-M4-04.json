@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M4-04",
+  "suite": "baseline",
+  "editly_ref": "mut-06",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:26:42.608Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "duration: expected 4 seconds, actual 3 seconds",
+      "frame color at 3.8s: expected #00FF00, actual #FC0000"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration and frame color in transition",
+      "steps": [
+        "Run the test case TC-M4-04 with the specified edit spec",
+        "Observe the output video"
+      ],
+      "expected": "A video with a duration of 4 seconds, where the last frame of the first clip and the first frame of the second clip are both #00FF00",
+      "actual": "A video with a duration of 3 seconds, where the last frame of the first clip is #FF0000 and the first frame of the second clip is #FC0000"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M2-09",
+  "suite": "generated",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:50:10.149Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "expected duration: 3 seconds, actual duration: 2 seconds",
+      "actual frame color at 1s is #FB00FB, expected #FF00FF"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration and frame color",
+      "steps": [
+        "Run the test case 'TC-M2-09 Resize mode stretch'",
+        "Observe the output video"
+      ],
+      "expected": "A video of duration 3 seconds with a magenta frame at 1 second",
+      "actual": "A video of duration 2 seconds with a slightly off magenta frame at 1 second"
+    }
+  }
+}

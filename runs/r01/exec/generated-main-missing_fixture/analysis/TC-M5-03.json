@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M5-03",
+  "suite": "generated",
+  "editly_ref": "main",
+  "fault": "missing_fixture",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:52:15.891Z",
+  "analysis": {
+    "category": "media_input_error",
+    "confidence": 1,
+    "evidence": [
+      "audioFile: 'tone_440_5s.wav' does not exist",
+      "stderr_tail indicates a missing file error"
+    ],
+    "bug_report": {
+      "title": "Background audio file does not exist",
+      "steps": [
+        "Run the test TC-M5-03 with the specified audio file 'tone_440_5s.wav'",
+        "Check if the file exists at the specified path"
+      ],
+      "expected": "The test should pass with the audio track added to the video",
+      "actual": "The test failed with an exit code of 1 and an error indicating a missing audio file"
+    }
+  }
+}

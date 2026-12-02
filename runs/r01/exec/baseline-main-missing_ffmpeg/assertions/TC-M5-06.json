@@ -1,0 +1,74 @@
+[
+  {
+    "test_id": "TC-M5-06",
+    "layer": "EXIT",
+    "name": "exit_code",
+    "expected": 0,
+    "actual": 1,
+    "passed": false
+  },
+  {
+    "test_id": "TC-M5-06",
+    "layer": "META",
+    "name": "decodable",
+    "expected": true,
+    "actual": null,
+    "passed": false,
+    "message": "no output file (exit_code=1)"
+  },
+  {
+    "test_id": "TC-M5-06",
+    "layer": "META",
+    "name": "duration",
+    "expected": {
+      "seconds": 3,
+      "tolerance": 0.15
+    },
+    "actual": null,
+    "passed": false,
+    "message": "no output file (exit_code=1)"
+  },
+  {
+    "test_id": "TC-M5-06",
+    "layer": "AUDIO",
+    "name": "has_audio",
+    "expected": true,
+    "actual": null,
+    "passed": false,
+    "message": "no output file (exit_code=1)"
+  },
+  {
+    "test_id": "TC-M5-06",
+    "layer": "AUDIO",
+    "name": "frequency@1.3-2.7s",
+    "expected": {
+      "hz": 1000,
+      "tolerance": 20
+    },
+    "actual": null,
+    "passed": false,
+    "message": "no output file (exit_code=1)"
+  },
+  {
+    "test_id": "TC-M5-06",
+    "layer": "AUDIO",
+    "name": "audible@1.3-2.7s",
+    "expected": {
+      "minMeanDb": -45
+    },
+    "actual": null,
+    "passed": false,
+    "message": "no output file (exit_code=1)"
+  },
+  {
+    "test_id": "TC-M5-06",
+    "layer": "AUDIO",
+    "name": "silent@0.1-0.8s",
+    "expected": {
+      "maxMeanDb": -60
+    },
+    "actual": null,
+    "passed": false,
+    "message": "no output file (exit_code=1)"
+  }
+]

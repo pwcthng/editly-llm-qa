@@ -1,0 +1,151 @@
+{
+  "test_id": "TC-M2-07",
+  "run_id": "r01",
+  "exec": "baseline-main-missing_fixture",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "missing_fixture",
+  "testcase": {
+    "test_id": "TC-M2-07",
+    "requirement_id": "REQ-OUTPUT-007",
+    "title": "contain letterboxes a wide video with black bars",
+    "type": "positive",
+    "oracles": [
+      "EXIT",
+      "META",
+      "FRAME"
+    ],
+    "input": {
+      "width": 320,
+      "height": 320,
+      "fps": 25,
+      "outFormat": "mp4",
+      "clips": [
+        {
+          "layers": [
+            {
+              "type": "video",
+              "fixture": "magenta_wide_2s.mp4",
+              "resizeMode": "contain"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "tolerance_seconds": 0.1,
+      "width": 320,
+      "height": 320,
+      "frame_checks": [
+        {
+          "time": 1,
+          "region": "center",
+          "color": "#FF00FF",
+          "tolerance": 20
+        },
+        {
+          "time": 1,
+          "region": "top",
+          "color": "#000000",
+          "tolerance": 20
+        },
+        {
+          "time": 1,
+          "region": "bottom",
+          "color": "#000000",
+          "tolerance": 20
+        }
+      ]
+    }
+  },
+  "spec": "{\n  outPath: '/app/runs/r01/exec/baseline-main-missing_fixture/out/TC-M2-07.mp4',\n  width: 320,\n  height: 320,\n  fps: 25,\n  defaults: {\n    transition: null,\n  },\n  clips: [\n    {\n      layers: [\n        {\n          type: 'video',\n          path: 'fixtures/videos/magenta_wide_2s.mp4',\n          resizeMode: 'contain',\n        },\n      ],\n    },\n  ],\n}\n",
+  "script": null,
+  "run": {
+    "test_id": "TC-M2-07",
+    "exit_code": 1,
+    "stdout": "ffmpeg version 5.1.9\nffprobe version 5.1.9\n",
+    "stderr": "th gcc 12 (Debian 12.2.0-14+deb12u1)\\n' +\n    '  configuration: --prefix=/usr --extra-version=0+deb12u1 --toolchain=hardened --libdir=/usr/lib/aarch64-linux-gnu --incdir=/usr/include/aarch64-linux-gnu --arch=arm64 --enable-gpl --disable-stripping --enable-gnutls --enable-ladspa --enable-libaom --enable-libass --enable-libbluray --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libjack --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-libpulse --enable-librabbitmq --enable-librist --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-libzmq --enable-libzvbi --enable-lv2 --enable-omx --enable-openal --enable-opencl --enable-opengl --enable-sdl2 --disable-sndio --enable-libjxl --enable-pocketsphinx --enable-librsvg --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-libx264 --enable-libplacebo --enable-librav1e --enable-shared\\n' +\n    '  libavutil      57. 28.100 / 57. 28.100\\n' +\n    '  libavcodec     59. 37.100 / 59. 37.100\\n' +\n    '  libavformat    59. 27.100 / 59. 27.100\\n' +\n    '  libavdevice    59.  7.100 / 59.  7.100\\n' +\n    '  libavfilter     8. 44.100 /  8. 44.100\\n' +\n    '  libswscale      6.  7.100 /  6.  7.100\\n' +\n    '  libswresample   4.  7.100 /  4.  7.100\\n' +\n    '  libpostproc    56.  6.100 / 56.  6.100\\n' +\n    'fixtures/__missing__/videos/magenta_wide_2s.mp4: No such file or directory',\n  stdio: [\n    undefined,\n    '{\\n\\n}',\n    'ffprobe version 5.1.9-0+deb12u1 Copyright (c) 2007-2026 the FFmpeg developers\\n' +\n      '  built with gcc 12 (Debian 12.2.0-14+deb12u1)\\n' +\n      '  configuration: --prefix=/usr --extra-version=0+deb12u1 --toolchain=hardened --libdir=/usr/lib/aarch64-linux-gnu --incdir=/usr/include/aarch64-linux-gnu --arch=arm64 --enable-gpl --disable-stripping --enable-gnutls --enable-ladspa --enable-libaom --enable-libass --enable-libbluray --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libjack --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-libpulse --enable-librabbitmq --enable-librist --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-libzmq --enable-libzvbi --enable-lv2 --enable-omx --enable-openal --enable-opencl --enable-opengl --enable-sdl2 --disable-sndio --enable-libjxl --enable-pocketsphinx --enable-librsvg --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-libx264 --enable-libplacebo --enable-librav1e --enable-shared\\n' +\n      '  libavutil      57. 28.100 / 57. 28.100\\n' +\n      '  libavcodec     59. 37.100 / 59. 37.100\\n' +\n      '  libavformat    59. 27.100 / 59. 27.100\\n' +\n      '  libavdevice    59.  7.100 / 59.  7.100\\n' +\n      '  libavfilter     8. 44.100 /  8. 44.100\\n' +\n      '  libswscale      6.  7.100 /  6.  7.100\\n' +\n      '  libswresample   4.  7.100 /  4.  7.100\\n' +\n      '  libpostproc    56.  6.100 / 56.  6.100\\n' +\n      'fixtures/__missing__/videos/magenta_wide_2s.mp4: No such file or directory'\n  ],\n  ipcOutput: [],\n  pipedFrom: []\n}\n",
+    "duration_ms": 379,
+    "output_path": "/app/runs/.cache/35be4bbb238b1b4d/out.mp4",
+    "timed_out": false,
+    "spec_path": "/app/runs/r01/exec/baseline-main-missing_fixture/specs/TC-M2-07.json5",
+    "editly_ref": "main",
+    "editly_commit": "dc46674052eacd15ef6e0f563a58eb378b3804ad",
+    "cache_key": "35be4bbb238b1b4d",
+    "cached": false
+  },
+  "meta": null,
+  "assertions": [
+    {
+      "test_id": "TC-M2-07",
+      "layer": "EXIT",
+      "name": "exit_code",
+      "expected": 0,
+      "actual": 1,
+      "passed": false
+    },
+    {
+      "test_id": "TC-M2-07",
+      "layer": "META",
+      "name": "decodable",
+      "expected": true,
+      "actual": null,
+      "passed": false,
+      "message": "no output file (exit_code=1)"
+    },
+    {
+      "test_id": "TC-M2-07",
+      "layer": "META",
+      "name": "size",
+      "expected": {
+        "width": 320,
+        "height": 320
+      },
+      "actual": null,
+      "passed": false,
+      "message": "no output file (exit_code=1)"
+    },
+    {
+      "test_id": "TC-M2-07",
+      "layer": "FRAME",
+      "name": "color@1s:center",
+      "expected": {
+        "color": "#FF00FF",
+        "tolerance": 20
+      },
+      "actual": null,
+      "passed": false,
+      "message": "no output file (exit_code=1)"
+    },
+    {
+      "test_id": "TC-M2-07",
+      "layer": "FRAME",
+      "name": "color@1s:top",
+      "expected": {
+        "color": "#000000",
+        "tolerance": 20
+      },
+      "actual": null,
+      "passed": false,
+      "message": "no output file (exit_code=1)"
+    },
+    {
+      "test_id": "TC-M2-07",
+      "layer": "FRAME",
+      "name": "color@1s:bottom",
+      "expected": {
+        "color": "#000000",
+        "tolerance": 20
+      },
+      "actual": null,
+      "passed": false,
+      "message": "no output file (exit_code=1)"
+    }
+  ],
+  "frames": [],
+  "audio": null,
+  "failure_messages": [
+    "QcAssertionError: QcAssertionError: 6 assertion(s) failed\n  [EXIT] exit_code: expected 0, actual 1\n  [META] decodable: expected true, actual null (no output file (exit_code=1))\n  [META] size: expected {\"width\":320,\"height\":320}, actual null (no output file (exit_code=1))\n  [FRAME] color@1s:center: expected {\"color\":\"#FF00FF\",\"tolerance\":20}, actual null (no output file (exit_code=1))\n  [FRAME] color@1s:top: expected {\"color\":\"#000000\",\"tolerance\":20}, actual null (no output file (exit_code=1))\n  [FRAME] color@1s:bottom: expected {\"color\":\"#000000\",\"tolerance\":20}, actual null (no output file (exit_code=1))\n    at assertAll (/app/src/validators/assert.ts:49:30)\n    at /app/tests/baseline/harness.ts:17:9\n    at file:///app/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+  ]
+}

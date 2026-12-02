@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M2-03",
+  "suite": "baseline",
+  "editly_ref": "mut-02",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:52:44.356Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "duration_seconds: expected 3, actual 3.6",
+      "fps: expected 30, actual 25"
+    ],
+    "bug_report": {
+      "title": "Incorrect duration and FPS in rendered video",
+      "steps": [
+        "Run the test case TC-M2-03 with the provided edit spec",
+        "Observe the output video"
+      ],
+      "expected": "The output video should have a duration of 3 seconds and a frame rate of 30 FPS",
+      "actual": "The output video has a duration of 3.6 seconds and a frame rate of 25 FPS"
+    }
+  }
+}

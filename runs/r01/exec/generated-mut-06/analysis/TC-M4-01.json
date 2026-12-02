@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M4-01",
+  "suite": "generated",
+  "editly_ref": "mut-06",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:54:11.251Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "duration_seconds: expected 4.5, actual 5",
+      "frame color at 1s: expected #FF0000, actual #00FE00",
+      "frame color at 3s: expected #00FF00, actual #FC0000"
+    ],
+    "bug_report": {
+      "title": "Fade transition between two clips produces incorrect duration and frame colors",
+      "steps": [
+        "Run the test case TC-M4-01 with the provided edit spec",
+        "Observe the output video"
+      ],
+      "expected": "A video with a fade transition between two clips, lasting 4.5 seconds, with the correct frame colors at 1s and 3s",
+      "actual": "A video with a fade transition between two clips, lasting 5 seconds, with incorrect frame colors at 1s and 3s"
+    }
+  }
+}

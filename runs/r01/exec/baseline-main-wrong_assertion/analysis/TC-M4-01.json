@@ -1,0 +1,28 @@
+{
+  "test_id": "TC-M4-01",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:47:06.619Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "Expected duration: 4.5 seconds, actual duration: 3.48 seconds",
+      "Frame color at 1s is off by 3 units",
+      "Frame color at 3s is off by 1 unit"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration and frame color in fade transition",
+      "steps": [
+        "Run the test case TC-M4-01 with the specified edit spec",
+        "Observe the output video duration and frame colors"
+      ],
+      "expected": "A video of 4.5 seconds duration with a smooth fade transition between two red and green clips",
+      "actual": "A video of 3.48 seconds duration with minor color discrepancies in the fade transition"
+    }
+  }
+}

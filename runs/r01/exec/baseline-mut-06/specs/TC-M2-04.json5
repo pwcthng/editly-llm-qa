@@ -1,0 +1,16 @@
+{
+  outPath: '/app/runs/r01/exec/baseline-mut-06/out/TC-M2-04.mp4',
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      layers: [
+        {
+          type: 'video',
+          path: 'fixtures/videos/blue_2s_30fps.mp4',
+        },
+      ],
+    },
+  ],
+}

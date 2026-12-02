@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M1-01",
+  "suite": "baseline",
+  "editly_ref": "mut-06",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:22:29.093Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "Frame color at 0.5s is #0000FD instead of #FF0000",
+      "Frame color at 2.5s is #FC0000 instead of #0000FF"
+    ],
+    "bug_report": {
+      "title": "Incorrect frame colors in rendered video",
+      "steps": [
+        "Run the test case TC-M1-01 with the provided edit spec",
+        "Observe the rendered video output"
+      ],
+      "expected": "The video should display three 1-second color clips in red, green, and blue respectively, each lasting 1 second",
+      "actual": "The video displays incorrect colors at 0.5s and 2.5s, with red and blue swapped"
+    }
+  }
+}

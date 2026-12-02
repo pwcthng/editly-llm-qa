@@ -1,0 +1,21 @@
+[
+  {
+    "test_id": "TC-M1-03",
+    "layer": "EXIT",
+    "name": "exit_code",
+    "expected": 0,
+    "actual": 0,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M1-03",
+    "layer": "META",
+    "name": "duration",
+    "expected": {
+      "seconds": 5,
+      "tolerance": 0.1
+    },
+    "actual": 4,
+    "passed": false
+  }
+]

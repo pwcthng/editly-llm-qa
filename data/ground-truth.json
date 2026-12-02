@@ -1,0 +1,77 @@
+[
+  {
+    "id": "mut-01",
+    "kind": "mutation",
+    "editly_ref": "mut-01-duration",
+    "category": "rendering_defect",
+    "description": "Video layer duration ignores cutFrom (cutTo used instead of cutTo - cutFrom)",
+    "location": "editly/src/parseConfig.ts:150",
+    "required": true
+  },
+  {
+    "id": "mut-02",
+    "kind": "mutation",
+    "editly_ref": "mut-02-fps",
+    "category": "rendering_defect",
+    "description": "Default frame rate hard-coded to 25 instead of the first video's frame rate",
+    "location": "editly/src/index.ts:172",
+    "required": true
+  },
+  {
+    "id": "mut-03",
+    "kind": "mutation",
+    "editly_ref": "mut-03-resize",
+    "category": "rendering_defect",
+    "description": "Inverted aspect comparison in contain resize; media overflows instead of letterboxing",
+    "location": "editly/src/sources/video.ts:56",
+    "required": true
+  },
+  {
+    "id": "mut-04",
+    "kind": "mutation",
+    "editly_ref": "mut-04-layer-order",
+    "category": "rendering_defect",
+    "description": "Layers drawn in reverse order (first layer on top)",
+    "location": "editly/src/frameSource.ts:28",
+    "required": false
+  },
+  {
+    "id": "mut-05",
+    "kind": "mutation",
+    "editly_ref": "mut-05-volume",
+    "category": "audio_defect",
+    "description": "outputVolume truthiness check ignores outputVolume 0 (mute)",
+    "location": "editly/src/audio.ts:254",
+    "required": false
+  },
+  {
+    "id": "mut-06",
+    "kind": "mutation",
+    "editly_ref": "mut-06-clip-order",
+    "category": "rendering_defect",
+    "description": "Clips processed in reverse order",
+    "location": "editly/src/parseConfig.ts:122",
+    "required": true
+  },
+  {
+    "id": "inj-01",
+    "kind": "injected",
+    "fault": "missing_fixture",
+    "category": "media_input_error",
+    "description": "Fixture paths in the spec are redirected to a non-existent directory (QC_FAULT=missing_fixture)"
+  },
+  {
+    "id": "inj-02",
+    "kind": "injected",
+    "fault": "wrong_assertion",
+    "category": "test_script_defect",
+    "description": "expectDuration expects 1 s more than the test case states (QC_FAULT=wrong_assertion)"
+  },
+  {
+    "id": "inj-03",
+    "kind": "injected",
+    "fault": "missing_ffmpeg",
+    "category": "environment_error",
+    "description": "Editly is given a non-existent ffmpegPath (QC_FAULT=missing_ffmpeg)"
+  }
+]

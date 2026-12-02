@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M3-07",
+  "suite": "baseline",
+  "editly_ref": "mut-04",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:54:12.757Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "Expected color #FF00FF at 0.5s:center, but got #00FE00 with distance 255",
+      "Expected color #00FF00 at 0.5s:top, but got #00FE00 with distance 1"
+    ],
+    "bug_report": {
+      "title": "Incorrect color rendering at specific time and region",
+      "steps": [
+        "Run the test case TC-M3-07 with the specified edit spec",
+        "Observe the output video at 0.5s:center and 0.5s:top"
+      ],
+      "expected": "The color at 0.5s:center should be #FF00FF and at 0.5s:top should be #00FF00",
+      "actual": "The color at 0.5s:center is #00FE00 with distance 255 and at 0.5s:top is #00FE00 with distance 1"
+    }
+  }
+}

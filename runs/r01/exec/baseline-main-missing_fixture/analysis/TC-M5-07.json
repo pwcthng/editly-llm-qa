@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M5-07",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "missing_fixture",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:35:39.671Z",
+  "analysis": {
+    "category": "media_input_error",
+    "confidence": 1,
+    "evidence": [
+      "audioFile: 'tone_440_5s.wav' does not exist",
+      "error message: 'Caught error AssertionError [ERR_ASSERTION]: File does not exist fixtures/__missing__/audio/tone_440_5s.wav'"
+    ],
+    "bug_report": {
+      "title": "Missing audio file specified in test case",
+      "steps": [
+        "Run the test case TC-M5-07",
+        "Expect the test to pass with the specified audio file"
+      ],
+      "expected": "The test should pass and produce a video with muted background audio",
+      "actual": "The test failed due to a missing audio file, resulting in an exit code of 1"
+    }
+  }
+}

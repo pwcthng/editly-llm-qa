@@ -1,0 +1,247 @@
+{
+  "TC-M1-01": {
+    "test_id": "TC-M1-01",
+    "requirement_id": "REQ-TIMELINE-001",
+    "module": "M1",
+    "label": "valid",
+    "note": "checks only the 5 s total; clip order is not checked (no frame checks)"
+  },
+  "TC-M1-02": {
+    "test_id": "TC-M1-02",
+    "requirement_id": "REQ-TIMELINE-002",
+    "module": "M1",
+    "label": "valid",
+    "note": ""
+  },
+  "TC-M1-03": {
+    "test_id": "TC-M1-03",
+    "requirement_id": "REQ-TIMELINE-003",
+    "module": "M1",
+    "label": "minor_fix",
+    "note": "video layer replaced by fill-color - with a video the clip takes the video length (REQ-TIMELINE-004), so the 4 s default is only reachable without video"
+  },
+  "TC-M1-04": {
+    "test_id": "TC-M1-04",
+    "requirement_id": "REQ-TIMELINE-004",
+    "module": "M1",
+    "label": "valid",
+    "note": ""
+  },
+  "TC-M1-05": {
+    "test_id": "TC-M1-05",
+    "requirement_id": "REQ-TIMELINE-005",
+    "module": "M1",
+    "label": "valid",
+    "note": ""
+  },
+  "TC-M1-06": {
+    "test_id": "TC-M1-06",
+    "requirement_id": "REQ-TIMELINE-006",
+    "module": "M1",
+    "label": "valid",
+    "note": ""
+  },
+  "TC-M1-07": {
+    "test_id": "TC-M1-07",
+    "requirement_id": "REQ-TIMELINE-007",
+    "module": "M1",
+    "label": "valid",
+    "note": ""
+  },
+  "TC-M2-01": {
+    "test_id": "TC-M2-01",
+    "requirement_id": "REQ-OUTPUT-001",
+    "module": "M2",
+    "label": "valid",
+    "note": ""
+  },
+  "TC-M2-02": {
+    "test_id": "TC-M2-02",
+    "requirement_id": "REQ-OUTPUT-002",
+    "module": "M2",
+    "label": "valid",
+    "note": ""
+  },
+  "TC-M2-03": {
+    "test_id": "TC-M2-03",
+    "requirement_id": "REQ-OUTPUT-003",
+    "module": "M2",
+    "label": "valid",
+    "note": "source is 25 fps so it cannot tell first-video fps from the 25 fps fallback"
+  },
+  "TC-M2-04": {
+    "test_id": "TC-M2-04",
+    "requirement_id": "REQ-OUTPUT-004",
+    "module": "M2",
+    "label": "valid",
+    "note": "same input as TC-M2-03, checks size instead of fps"
+  },
+  "TC-M2-05": {
+    "test_id": "TC-M2-05",
+    "requirement_id": "REQ-OUTPUT-005",
+    "module": "M2",
+    "label": "valid",
+    "note": ""
+  },
+  "TC-M2-06": {
+    "test_id": "TC-M2-06",
+    "requirement_id": "REQ-OUTPUT-006",
+    "module": "M2",
+    "label": "rejected",
+    "note": "expects 640x480 and 2 s but REQ-OUTPUT-006 gives 640x640 and the clip defaults to 4 s"
+  },
+  "TC-M2-07": {
+    "test_id": "TC-M2-07",
+    "requirement_id": "REQ-OUTPUT-007",
+    "module": "M2",
+    "label": "valid",
+    "note": "center check only; the black bars of contain are not checked"
+  },
+  "TC-M2-08": {
+    "test_id": "TC-M2-08",
+    "requirement_id": "REQ-OUTPUT-008",
+    "module": "M2",
+    "label": "valid",
+    "note": "center check only; cropping is not checked"
+  },
+  "TC-M2-09": {
+    "test_id": "TC-M2-09",
+    "requirement_id": "REQ-OUTPUT-009",
+    "module": "M2",
+    "label": "valid",
+    "note": "center check only"
+  },
+  "TC-M2-10": {
+    "test_id": "TC-M2-10",
+    "requirement_id": "REQ-OUTPUT-010",
+    "module": "M2",
+    "label": "minor_fix",
+    "note": "no size is requested, so the GIF takes the first video size; expected size changed from 640x480 to 320x240"
+  },
+  "TC-M3-01": {
+    "test_id": "TC-M3-01",
+    "requirement_id": "REQ-LAYER-001",
+    "module": "M3",
+    "label": "minor_fix",
+    "note": "input lacked the size, fps and 2 s duration its expectations assume; added width 320, height 240, fps 25, clip duration 2"
+  },
+  "TC-M3-02": {
+    "test_id": "TC-M3-02",
+    "requirement_id": "REQ-LAYER-002",
+    "module": "M3",
+    "label": "minor_fix",
+    "note": "input lacked the size, fps and 2 s duration its expectations assume; added width 320, height 240, fps 25, clip duration 2"
+  },
+  "TC-M3-03": {
+    "test_id": "TC-M3-03",
+    "requirement_id": "REQ-LAYER-003",
+    "module": "M3",
+    "label": "rejected",
+    "note": "center-region color check cannot verify title text (text covers only part of the region); input also lacks the expected size and duration"
+  },
+  "TC-M3-04": {
+    "test_id": "TC-M3-04",
+    "requirement_id": "REQ-LAYER-004",
+    "module": "M3",
+    "label": "rejected",
+    "note": "uses two clips with one layer each, so it tests clip order, not layer stacking within a clip (REQ-LAYER-004)"
+  },
+  "TC-M3-05": {
+    "test_id": "TC-M3-05",
+    "requirement_id": "REQ-LAYER-005",
+    "module": "M3",
+    "label": "rejected",
+    "note": "input is a valid fill-color layer yet expects exit 1; the TestCase schema cannot express an unknown layer type"
+  },
+  "TC-M4-01": {
+    "test_id": "TC-M4-01",
+    "requirement_id": "REQ-TRANSITION-001",
+    "module": "M4",
+    "label": "minor_fix",
+    "note": "the fade runs 1.5-2.0 s, so checks at 2 s (#800000) and 2.5 s (#008000) were wrong; replaced by red at 1 s and green at 3 s"
+  },
+  "TC-M4-02": {
+    "test_id": "TC-M4-02",
+    "requirement_id": "REQ-TRANSITION-002",
+    "module": "M4",
+    "label": "valid",
+    "note": "transition null is already set on clip 1 in the LLM output; no edit needed"
+  },
+  "TC-M4-03": {
+    "test_id": "TC-M4-03",
+    "requirement_id": "REQ-TRANSITION-003",
+    "module": "M4",
+    "label": "rejected",
+    "note": "a transition on the last clip does not change the duration (REQ-TRANSITION-003), so the total is 5 s; expects 5.5 s"
+  },
+  "TC-M4-04": {
+    "test_id": "TC-M4-04",
+    "requirement_id": "REQ-TRANSITION-004",
+    "module": "M4",
+    "label": "valid",
+    "note": "2 s fade clamps to half of the 2 s clip (1 s), total 4 s"
+  },
+  "TC-M4-05": {
+    "test_id": "TC-M4-05",
+    "requirement_id": "REQ-TRANSITION-005",
+    "module": "M4",
+    "label": "rejected",
+    "note": "midpoint of a 1 s fade at the end of a 2 s clip is 1.5 s; checks at 2 s and 2.5 s with #800000 / #008000 do not test the blend"
+  },
+  "TC-M5-01": {
+    "test_id": "TC-M5-01",
+    "requirement_id": "REQ-AUDIO-001",
+    "module": "M5",
+    "label": "minor_fix",
+    "note": "expectation (no audio stream) was right but AUDIO was missing from the oracles; added"
+  },
+  "TC-M5-02": {
+    "test_id": "TC-M5-02",
+    "requirement_id": "REQ-AUDIO-002",
+    "module": "M5",
+    "label": "minor_fix",
+    "note": "removed mean-volume bounds -9.03..-6.02 dB (fixture mean and peak read as a range; the lower bound equals the source mean)"
+  },
+  "TC-M5-03": {
+    "test_id": "TC-M5-03",
+    "requirement_id": "REQ-AUDIO-003",
+    "module": "M5",
+    "label": "minor_fix",
+    "note": "removed mean-volume bounds -9.03..-6.02 dB (fixture mean and peak read as a range; the lower bound equals the source mean)"
+  },
+  "TC-M5-04": {
+    "test_id": "TC-M5-04",
+    "requirement_id": "REQ-AUDIO-004",
+    "module": "M5",
+    "label": "rejected",
+    "note": "the 5 s audio is longer than the 2 s video, so looping never happens"
+  },
+  "TC-M5-05": {
+    "test_id": "TC-M5-05",
+    "requirement_id": "REQ-AUDIO-005",
+    "module": "M5",
+    "label": "minor_fix",
+    "note": "removed mean-volume bounds (half of the 2 s output is silent before start 1 s, so the mean is far lower) and added the start-offset checks - silent 0.1-0.8 s, audible 1.2-1.8 s"
+  },
+  "TC-M5-06": {
+    "test_id": "TC-M5-06",
+    "requirement_id": "REQ-AUDIO-006",
+    "module": "M5",
+    "label": "rejected",
+    "note": "outputVolume 0.5 halves the amplitude (-6 dB) but the case expects the level 1 dB lower; the volume level is the core of the test"
+  },
+  "TC-M5-07": {
+    "test_id": "TC-M5-07",
+    "requirement_id": "REQ-AUDIO-007",
+    "module": "M5",
+    "label": "rejected",
+    "note": "a single audio track has no other stream to weigh against, and the expected 0.5 dB drop does not follow from mixVolume 0.5; the volume level is the core of the test"
+  },
+  "TC-M5-08": {
+    "test_id": "TC-M5-08",
+    "requirement_id": "REQ-AUDIO-008",
+    "module": "M5",
+    "label": "valid",
+    "note": ""
+  }
+}

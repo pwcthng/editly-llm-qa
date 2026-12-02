@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M3-04",
+  "suite": "baseline",
+  "editly_ref": "mut-04",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:53:07.305Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "Frame color at 0.5s:center is #0000FD instead of expected #FFFF00",
+      "Frame color at 0.5s:top and bottom is #0000FD instead of expected #0000FF"
+    ],
+    "bug_report": {
+      "title": "Incorrect color rendering for title text",
+      "steps": [
+        "Run the test case TC-M3-04 with the specified edit spec",
+        "Observe the output video"
+      ],
+      "expected": "The title text should be rendered in yellow (#FFFF00) over a blue (#0000FF) background",
+      "actual": "The title text is rendered in a slightly different blue (#0000FD) over a blue (#0000FF) background"
+    }
+  }
+}

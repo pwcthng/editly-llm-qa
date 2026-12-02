@@ -1,0 +1,30 @@
+[
+  {
+    "test_id": "TC-M5-07",
+    "layer": "EXIT",
+    "name": "exit_code",
+    "expected": 0,
+    "actual": 1,
+    "passed": false
+  },
+  {
+    "test_id": "TC-M5-07",
+    "layer": "AUDIO",
+    "name": "has_audio",
+    "expected": true,
+    "actual": null,
+    "passed": false,
+    "message": "no output file (exit_code=1)"
+  },
+  {
+    "test_id": "TC-M5-07",
+    "layer": "AUDIO",
+    "name": "silent@0.2-1.8s",
+    "expected": {
+      "maxMeanDb": -60
+    },
+    "actual": null,
+    "passed": false,
+    "message": "no output file (exit_code=1)"
+  }
+]

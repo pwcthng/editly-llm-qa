@@ -1,0 +1,217 @@
+{
+  "module": "M1",
+  "requirement_file": "requirements/REQ-TIMELINE.md",
+  "prompt_version": "testcase.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "generated_at": "2026-11-29T10:34:08.539Z",
+  "test_cases": [
+    {
+      "test_id": "TC-M1-01",
+      "requirement_id": "REQ-TIMELINE-001",
+      "title": "Clips play in sequence",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4"
+              }
+            ]
+          },
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "green_3s.mp4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 5,
+        "tolerance_seconds": 0.1,
+        "frame_checks": []
+      }
+    },
+    {
+      "test_id": "TC-M1-02",
+      "requirement_id": "REQ-TIMELINE-002",
+      "title": "Explicit clip duration",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "duration": 3,
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 3,
+        "tolerance_seconds": 0.1,
+        "frame_checks": []
+      }
+    },
+    {
+      "test_id": "TC-M1-03",
+      "requirement_id": "REQ-TIMELINE-003",
+      "title": "Default clip duration",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "fill-color",
+                "color": "#FFFF00"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 4,
+        "tolerance_seconds": 0.1,
+        "frame_checks": []
+      }
+    },
+    {
+      "test_id": "TC-M1-04",
+      "requirement_id": "REQ-TIMELINE-004",
+      "title": "Duration from the first video layer",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4",
+                "cutFrom": 1,
+                "cutTo": 2
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 1,
+        "tolerance_seconds": 0.1,
+        "frame_checks": []
+      }
+    },
+    {
+      "test_id": "TC-M1-05",
+      "requirement_id": "REQ-TIMELINE-005",
+      "title": "Video trimming with cutFrom / cutTo",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4",
+                "cutFrom": 0.5,
+                "cutTo": 1.5
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 1,
+        "tolerance_seconds": 0.1,
+        "frame_checks": []
+      }
+    },
+    {
+      "test_id": "TC-M1-06",
+      "requirement_id": "REQ-TIMELINE-006",
+      "title": "Clip must have at least one layer",
+      "type": "negative",
+      "oracles": [
+        "EXIT"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": []
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 1,
+        "tolerance_seconds": 0.1,
+        "frame_checks": []
+      }
+    },
+    {
+      "test_id": "TC-M1-07",
+      "requirement_id": "REQ-TIMELINE-007",
+      "title": "Missing media file",
+      "type": "negative",
+      "oracles": [
+        "EXIT"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "nonexistent.mp4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 1,
+        "tolerance_seconds": 0.1,
+        "frame_checks": []
+      }
+    }
+  ]
+}

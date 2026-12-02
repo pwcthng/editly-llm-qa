@@ -1,0 +1,16 @@
+{
+  outPath: '/app/runs/r01/out/TC-M1-03.mp4',
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      layers: [
+        {
+          type: 'fill-color',
+          color: '#FFFF00',
+        },
+      ],
+    },
+  ],
+}

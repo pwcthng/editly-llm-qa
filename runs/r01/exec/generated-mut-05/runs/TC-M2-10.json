@@ -1,0 +1,14 @@
+{
+  "test_id": "TC-M2-10",
+  "exit_code": 0,
+  "stdout": "ffmpeg version 5.1.9\nffprobe version 5.1.9\n320x240 10fps\n  0%  50% 100% Done with transition, switching to next transitionFromClip (1)\nNo more transitionFromClip, done\n\nDone. Output file can be found at:\n/app/runs/.cache/ec1aaa7df1cb3657/out.gif\n",
+  "stderr": "",
+  "duration_ms": 722,
+  "output_path": "/app/runs/.cache/ec1aaa7df1cb3657/out.gif",
+  "timed_out": false,
+  "spec_path": "runs/r01/specs/TC-M2-10.json5",
+  "editly_ref": "mut-05",
+  "editly_commit": "4a36e6b619d4ebf6215b95bb77c2966bf76d2351",
+  "cache_key": "ec1aaa7df1cb3657",
+  "cached": false
+}

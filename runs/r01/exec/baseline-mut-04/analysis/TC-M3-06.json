@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M3-06",
+  "suite": "baseline",
+  "editly_ref": "mut-04",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:53:52.756Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "Expected color #0000FF at 1s center, but got #00FE00",
+      "Expected color #0000FF at 1s bottom, but got #00FE00"
+    ],
+    "bug_report": {
+      "title": "Incorrect color rendering for opaque image layer",
+      "steps": [
+        "Create an edit spec with a fill-color layer, a video layer, and an image layer",
+        "Set the image layer to be opaque and ensure it is on top of the video layer",
+        "Run the editly command with the provided spec"
+      ],
+      "expected": "The video and fill-color layers should be hidden by the opaque image layer, with the image layer filling the bottom region with blue color",
+      "actual": "The video and fill-color layers are visible, and the image layer is partially transparent, showing green color instead of blue"
+    }
+  }
+}

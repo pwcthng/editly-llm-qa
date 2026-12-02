@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M1-01",
+  "suite": "generated",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:45:18.501Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "Expected duration: 6 seconds, actual duration: 5 seconds",
+      "Exit code: 0, indicating successful execution"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration produced",
+      "steps": [
+        "Run the test case 'TC-M1-01' with the specified edit spec",
+        "Observe the output video duration"
+      ],
+      "expected": "The output video should have a duration of 6 seconds",
+      "actual": "The output video has a duration of 5 seconds"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "test_id": "TC-M4-02",
+  "exit_code": 0,
+  "stdout": "ffmpeg version 5.1.9\nffprobe version 5.1.9\n320x240 25fps\n  0%   7%  14%  21%  29%  36% Done with transition, switching to next transitionFromClip (1)\n 36%  43%  50%  58%  65%  72% Done with transition, switching to next transitionFromClip (2)\n 72%  80%  87%  94% Done with transition, switching to next transitionFromClip (3)\nNo more transitionFromClip, done\n\nDone. Output file can be found at:\n/app/runs/.cache/1882f95e5349ab75/out.mp4\n",
+  "stderr": "",
+  "duration_ms": 678,
+  "output_path": "/app/runs/.cache/1882f95e5349ab75/out.mp4",
+  "timed_out": false,
+  "spec_path": "/app/runs/r01/exec/baseline-mut-06/specs/TC-M4-02.json5",
+  "editly_ref": "mut-06",
+  "editly_commit": "30a19d85bb273cfe695a67dcafb4ad8a2b976e44",
+  "cache_key": "1882f95e5349ab75",
+  "cached": false
+}

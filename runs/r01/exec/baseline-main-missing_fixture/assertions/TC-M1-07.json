@@ -1,0 +1,18 @@
+[
+  {
+    "test_id": "TC-M1-07",
+    "layer": "EXIT",
+    "name": "exit_code",
+    "expected": 1,
+    "actual": 1,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M1-07",
+    "layer": "EXIT",
+    "name": "stderr_contains",
+    "expected": "at least one layer",
+    "actual": "at least one layer",
+    "passed": true
+  }
+]

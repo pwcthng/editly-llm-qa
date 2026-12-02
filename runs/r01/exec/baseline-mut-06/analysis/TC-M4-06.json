@@ -1,0 +1,29 @@
+{
+  "test_id": "TC-M4-06",
+  "suite": "baseline",
+  "editly_ref": "mut-06",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:28:42.555Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "duration_seconds: expected 3, actual 4",
+      "color@0.5s:center: expected #FF0000, actual #00FE00",
+      "color@1.5s:center: expected #808000, actual #00FE00",
+      "color@2.5s:center: expected #00FF00, actual #FC0000"
+    ],
+    "bug_report": {
+      "title": "Fade transition produces incorrect color output",
+      "steps": [
+        "Create an edit spec with two clips, each with a fade transition.",
+        "Set the first clip to a red fill color and the second to a green fill color.",
+        "Run the edit spec through Editly."
+      ],
+      "expected": "The output video should have a smooth fade transition from red to green, with the midpoint blending the two colors.",
+      "actual": "The output video has incorrect color blending at the midpoint of the fade transition, with unexpected colors at the specified times."
+    }
+  }
+}

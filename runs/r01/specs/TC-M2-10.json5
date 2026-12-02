@@ -1,0 +1,17 @@
+{
+  outPath: '/app/runs/r01/out/TC-M2-10.gif',
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      layers: [
+        {
+          type: 'video',
+          path: 'fixtures/videos/red_2s.mp4',
+        },
+      ],
+    },
+  ],
+  clipsAudioVolume: 0,
+}

@@ -1,0 +1,14 @@
+{
+  outPath: '/app/runs/r01/exec/baseline-mut-06/out/TC-M1-07.mp4',
+  width: 320,
+  height: 240,
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      duration: 1,
+      layers: [],
+    },
+  ],
+}

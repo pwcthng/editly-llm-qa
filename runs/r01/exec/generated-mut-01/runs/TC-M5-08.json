@@ -1,0 +1,14 @@
+{
+  "test_id": "TC-M5-08",
+  "exit_code": 1,
+  "stdout": "ffmpeg version 5.1.9\nffprobe version 5.1.9\n",
+  "stderr": "Caught error AssertionError [ERR_ASSERTION]: File does not exist fixtures/audio/nonexistent.wav\n    at assertFileValid (file:///app/editly/dist/index.js:758:3)\n    at async Editly (file:///app/editly/dist/index.js:1897:28)\n    at async file:///app/editly/dist/cli.js:166:3 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n",
+  "duration_ms": 358,
+  "output_path": "/app/runs/.cache/d1e085700477da22/out.mp4",
+  "timed_out": false,
+  "spec_path": "runs/r01/specs/TC-M5-08.json5",
+  "editly_ref": "mut-01",
+  "editly_commit": "d617f144e31c628054a6fb3da24ae6ac0629999d",
+  "cache_key": "d1e085700477da22",
+  "cached": false
+}

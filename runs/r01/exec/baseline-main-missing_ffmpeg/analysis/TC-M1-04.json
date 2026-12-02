@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M1-04",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "missing_ffmpeg",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:23:20.881Z",
+  "analysis": {
+    "category": "environment_error",
+    "confidence": 1,
+    "evidence": [
+      "exit_code=1",
+      "stderr_tail: spawn /nonexistent/ffmpeg ENOENT"
+    ],
+    "bug_report": {
+      "title": "FFmpeg executable not found",
+      "steps": [
+        "Run the test case TC-M1-04",
+        "Check the environment where Editly is running"
+      ],
+      "expected": "Editly should successfully execute the test case and produce the expected output",
+      "actual": "Editly failed to execute the test case due to the missing FFmpeg executable"
+    }
+  }
+}

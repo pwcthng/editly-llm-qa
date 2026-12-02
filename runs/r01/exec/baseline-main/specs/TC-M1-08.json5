@@ -1,0 +1,18 @@
+{
+  outPath: '/app/runs/r01/exec/baseline-main/out/TC-M1-08.mp4',
+  width: 320,
+  height: 240,
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      layers: [
+        {
+          type: 'video',
+          path: 'fixtures/videos/does_not_exist.mp4',
+        },
+      ],
+    },
+  ],
+}

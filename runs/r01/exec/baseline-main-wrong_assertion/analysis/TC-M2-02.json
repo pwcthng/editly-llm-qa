@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M2-02",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:41:15.189Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 1,
+    "evidence": [
+      "expected duration 3 seconds, actual 2 seconds",
+      "actual fps 30, expected fps 30"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration despite explicit fps override",
+      "steps": [
+        "Run the test TC-M2-02 with an explicit fps of 30",
+        "Observe the output video duration"
+      ],
+      "expected": "The output video should have a duration of 3 seconds",
+      "actual": "The output video has a duration of 2 seconds"
+    }
+  }
+}

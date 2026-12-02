@@ -1,0 +1,25 @@
+{
+  "test_id": "TC-M5-07",
+  "suite": "baseline",
+  "editly_ref": "mut-05",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:54:24.237Z",
+  "analysis": {
+    "category": "audio_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "actual meanDb: -18.1, expected maxMeanDb: -60"
+    ],
+    "bug_report": {
+      "title": "Output audio is not silent as expected",
+      "steps": [
+        "Run the test TC-M5-07 with the specified edit spec",
+        "Observe the output audio"
+      ],
+      "expected": "The output audio should be silent between 0.2 and 1.8 seconds",
+      "actual": "The output audio is not silent; the mean decibel level is -18.1 dB"
+    }
+  }
+}

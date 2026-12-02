@@ -1,0 +1,43 @@
+[
+  {
+    "test_id": "TC-M1-04",
+    "layer": "EXIT",
+    "name": "exit_code",
+    "expected": 0,
+    "actual": 1,
+    "passed": false
+  },
+  {
+    "test_id": "TC-M1-04",
+    "layer": "META",
+    "name": "decodable",
+    "expected": true,
+    "actual": null,
+    "passed": false,
+    "message": "no output file (exit_code=1)"
+  },
+  {
+    "test_id": "TC-M1-04",
+    "layer": "META",
+    "name": "duration",
+    "expected": {
+      "seconds": 2,
+      "tolerance": 0.1
+    },
+    "actual": null,
+    "passed": false,
+    "message": "no output file (exit_code=1)"
+  },
+  {
+    "test_id": "TC-M1-04",
+    "layer": "FRAME",
+    "name": "color@1s:center",
+    "expected": {
+      "color": "#FF0000",
+      "tolerance": 20
+    },
+    "actual": null,
+    "passed": false,
+    "message": "no output file (exit_code=1)"
+  }
+]

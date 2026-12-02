@@ -1,0 +1,24 @@
+[
+  {
+    "run_id": "r01",
+    "testcase_total": 35,
+    "testcase_valid": 16,
+    "testcase_minor_fix": 10,
+    "testcase_rejected": 9,
+    "testcase_validity": 0.7428571428571429,
+    "requirement_coverage": 0.7428571428571429,
+    "scripts_total": 26,
+    "executable_rate": 0.9615384615384616,
+    "manual_fix_rate": 0.038461538461538464,
+    "mutation_detection_rate_a": 1,
+    "mutation_detection_rate_b": 0.3333333333333333,
+    "false_positive_rate_a": 0,
+    "false_positive_rate_b": 0,
+    "classification_accuracy": 0.7017543859649122,
+    "classified_failures": 171,
+    "llm_calls": 202,
+    "llm_tokens": 528261,
+    "llm_latency_ms": 6876952,
+    "render_ms": 432428
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M2-10",
+  "suite": "generated",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:50:35.470Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "Expected duration: 2 seconds, actual duration: 3 seconds",
+      "Tolerance: 0.15 seconds, actual duration: 3 seconds"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration in GIF output",
+      "steps": [
+        "Run the test case TC-M2-10 with the specified edit spec",
+        "Observe the output GIF file"
+      ],
+      "expected": "The GIF output should have a duration of 2 seconds",
+      "actual": "The GIF output has a duration of 3 seconds"
+    }
+  }
+}

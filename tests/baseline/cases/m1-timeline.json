@@ -1,0 +1,147 @@
+[
+  {
+    "test_id": "TC-M1-01",
+    "requirement_id": "REQ-TIMELINE-001",
+    "title": "three 1 s color clips play in order and sum to 3 s",
+    "type": "positive",
+    "oracles": ["EXIT", "META", "FRAME"],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "clips": [
+        { "duration": 1, "layers": [{ "type": "fill-color", "color": "#FF0000" }] },
+        { "duration": 1, "layers": [{ "type": "fill-color", "color": "#00FF00" }] },
+        { "duration": 1, "layers": [{ "type": "fill-color", "color": "#0000FF" }] }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 3,
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "frame_checks": [
+        { "time": 0.5, "color": "#FF0000" },
+        { "time": 1.5, "color": "#00FF00" },
+        { "time": 2.5, "color": "#0000FF" }
+      ]
+    }
+  },
+  {
+    "test_id": "TC-M1-02",
+    "requirement_id": "REQ-TIMELINE-002",
+    "title": "explicit clip duration cuts a longer video",
+    "type": "positive",
+    "oracles": ["EXIT", "META", "FRAME"],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "clips": [{ "duration": 1.5, "layers": [{ "type": "video", "fixture": "green_3s.mp4" }] }]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 1.5,
+      "frame_checks": [{ "time": 0.75, "color": "#00FF00" }]
+    }
+  },
+  {
+    "test_id": "TC-M1-03",
+    "requirement_id": "REQ-TIMELINE-003",
+    "title": "clip without duration and without video lasts 4 s",
+    "type": "boundary",
+    "oracles": ["EXIT", "META"],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "clips": [{ "layers": [{ "type": "fill-color", "color": "#FFFF00" }] }]
+    },
+    "expected": { "exit_code": 0, "duration_seconds": 4 }
+  },
+  {
+    "test_id": "TC-M1-04",
+    "requirement_id": "REQ-TIMELINE-004",
+    "title": "clip without duration takes the length of its video",
+    "type": "positive",
+    "oracles": ["EXIT", "META", "FRAME"],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "clips": [{ "layers": [{ "type": "video", "fixture": "red_2s.mp4" }] }]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 2,
+      "frame_checks": [{ "time": 1, "color": "#FF0000" }]
+    }
+  },
+  {
+    "test_id": "TC-M1-05",
+    "requirement_id": "REQ-TIMELINE-005",
+    "title": "cutFrom 0.5 and cutTo 1.5 yield a 1 s clip",
+    "type": "positive",
+    "oracles": ["EXIT", "META"],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "clips": [
+        { "layers": [{ "type": "video", "fixture": "green_3s.mp4", "cutFrom": 0.5, "cutTo": 1.5 }] }
+      ]
+    },
+    "expected": { "exit_code": 0, "duration_seconds": 1 }
+  },
+  {
+    "test_id": "TC-M1-06",
+    "requirement_id": "REQ-TIMELINE-001",
+    "title": "two video clips keep their order and total length",
+    "type": "positive",
+    "oracles": ["EXIT", "META", "FRAME"],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "clips": [
+        { "layers": [{ "type": "video", "fixture": "green_3s.mp4" }] },
+        { "layers": [{ "type": "video", "fixture": "red_2s.mp4" }] }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 5,
+      "frame_checks": [
+        { "time": 1.5, "color": "#00FF00" },
+        { "time": 4, "color": "#FF0000" }
+      ]
+    }
+  },
+  {
+    "test_id": "TC-M1-07",
+    "requirement_id": "REQ-TIMELINE-006",
+    "title": "clip with empty layers is rejected",
+    "type": "negative",
+    "oracles": ["EXIT"],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "clips": [{ "duration": 1, "layers": [] }]
+    },
+    "expected": { "exit_code": 1, "stderr_contains": "at least one layer" }
+  },
+  {
+    "test_id": "TC-M1-08",
+    "requirement_id": "REQ-TIMELINE-007",
+    "title": "missing video file fails the render",
+    "type": "negative",
+    "oracles": ["EXIT"],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "clips": [{ "layers": [{ "type": "video", "fixture": "does_not_exist.mp4" }] }]
+    },
+    "expected": { "exit_code": 1 }
+  }
+]

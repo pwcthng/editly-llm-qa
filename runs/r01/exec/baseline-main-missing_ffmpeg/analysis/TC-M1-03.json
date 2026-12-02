@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M1-03",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "missing_ffmpeg",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:22:40.004Z",
+  "analysis": {
+    "category": "environment_error",
+    "confidence": 1,
+    "evidence": [
+      "ffmpeg version 5.1.9",
+      "spawn /nonexistent/ffmpeg ENOENT"
+    ],
+    "bug_report": {
+      "title": "FFmpeg executable not found",
+      "steps": [
+        "Run the test case TC-M1-03",
+        "Check for the presence of the ffmpeg executable at the specified path (/nonexistent/ffmpeg)"
+      ],
+      "expected": "The test case should pass without errors",
+      "actual": "The test case failed with an error indicating that the ffmpeg executable was not found"
+    }
+  }
+}

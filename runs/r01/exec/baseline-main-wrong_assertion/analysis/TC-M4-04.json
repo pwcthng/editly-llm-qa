@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M4-04",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:48:58.299Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "expected duration: 5 seconds, actual duration: 4 seconds",
+      "frame color at 3.8 seconds is off by 1 unit"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration and frame color in transition test",
+      "steps": [
+        "Run the transition test with the specified edit spec",
+        "Observe the output video duration and frame color at 3.8 seconds"
+      ],
+      "expected": "The video should have a duration of 5 seconds and the frame color at 3.8 seconds should be #00FF00",
+      "actual": "The video has a duration of 4 seconds and the frame color at 3.8 seconds is #00FE00"
+    }
+  }
+}

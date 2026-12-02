@@ -1,0 +1,159 @@
+{
+  "test_id": "TC-M5-06",
+  "run_id": "r01",
+  "exec": "baseline-main-wrong_assertion",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "testcase": {
+    "test_id": "TC-M5-06",
+    "requirement_id": "REQ-AUDIO-005",
+    "title": "audio track with start 1 s is silent before its start",
+    "type": "positive",
+    "oracles": [
+      "EXIT",
+      "META",
+      "AUDIO"
+    ],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 25,
+      "outFormat": "mp4",
+      "clips": [
+        {
+          "duration": 3,
+          "layers": [
+            {
+              "type": "fill-color",
+              "color": "#00FF00"
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "fixture": "tone_1000_2s.wav",
+          "start": 1
+        }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 3,
+      "tolerance_seconds": 0.15,
+      "frame_checks": [],
+      "audio": {
+        "present": true,
+        "frequency_hz": 1000,
+        "frequency_tolerance_hz": 20,
+        "audible_ranges": [
+          {
+            "start": 1.3,
+            "end": 2.7
+          }
+        ],
+        "silent_ranges": [
+          {
+            "start": 0.1,
+            "end": 0.8
+          }
+        ]
+      }
+    }
+  },
+  "spec": "{\n  outPath: '/app/runs/r01/exec/baseline-main-wrong_assertion/out/TC-M5-06.mp4',\n  width: 320,\n  height: 240,\n  fps: 25,\n  defaults: {\n    transition: null,\n  },\n  clips: [\n    {\n      duration: 3,\n      layers: [\n        {\n          type: 'fill-color',\n          color: '#00FF00',\n        },\n      ],\n    },\n  ],\n  audioTracks: [\n    {\n      path: 'fixtures/audio/tone_1000_2s.wav',\n      start: 1,\n    },\n  ],\n}\n",
+  "script": null,
+  "run": {
+    "test_id": "TC-M5-06",
+    "exit_code": 0,
+    "stdout": "ffmpeg version 5.1.9\nffprobe version 5.1.9\nExtracting audio/silence from all clips\nMixing clip audio with arbitrary audio\n320x240 25fps\n  0%  13%  26%  40%  53%  66%  80%  93% Done with transition, switching to next transitionFromClip (1)\nNo more transitionFromClip, done\n\nDone. Output file can be found at:\n/app/runs/.cache/6d5e6bcfbe619b04/out.mp4\n",
+    "stderr": "",
+    "duration_ms": 621,
+    "output_path": "/app/runs/.cache/6d5e6bcfbe619b04/out.mp4",
+    "timed_out": false,
+    "spec_path": "/app/runs/r01/exec/baseline-main-wrong_assertion/specs/TC-M5-06.json5",
+    "editly_ref": "main",
+    "editly_commit": "dc46674052eacd15ef6e0f563a58eb378b3804ad",
+    "cache_key": "6d5e6bcfbe619b04",
+    "cached": false
+  },
+  "meta": null,
+  "assertions": [
+    {
+      "test_id": "TC-M5-06",
+      "layer": "EXIT",
+      "name": "exit_code",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "test_id": "TC-M5-06",
+      "layer": "META",
+      "name": "decodable",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "test_id": "TC-M5-06",
+      "layer": "META",
+      "name": "duration",
+      "expected": {
+        "seconds": 4,
+        "tolerance": 0.15
+      },
+      "actual": 3,
+      "passed": false
+    },
+    {
+      "test_id": "TC-M5-06",
+      "layer": "AUDIO",
+      "name": "has_audio",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "test_id": "TC-M5-06",
+      "layer": "AUDIO",
+      "name": "frequency@1.3-2.7s",
+      "expected": {
+        "hz": 1000,
+        "tolerance": 20
+      },
+      "actual": 1000,
+      "passed": true
+    },
+    {
+      "test_id": "TC-M5-06",
+      "layer": "AUDIO",
+      "name": "audible@1.3-2.7s",
+      "expected": {
+        "minMeanDb": -45
+      },
+      "actual": {
+        "meanDb": -24.1
+      },
+      "passed": true
+    },
+    {
+      "test_id": "TC-M5-06",
+      "layer": "AUDIO",
+      "name": "silent@0.1-0.8s",
+      "expected": {
+        "maxMeanDb": -60
+      },
+      "actual": {
+        "meanDb": -91
+      },
+      "passed": true
+    }
+  ],
+  "frames": [],
+  "audio": null,
+  "failure_messages": [
+    "QcAssertionError: QcAssertionError: 1 assertion(s) failed\n  [META] duration: expected {\"seconds\":4,\"tolerance\":0.15}, actual 3\n    at assertAll (/app/src/validators/assert.ts:49:30)\n    at /app/tests/baseline/harness.ts:17:9\n    at file:///app/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+  ]
+}

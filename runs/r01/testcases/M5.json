@@ -1,0 +1,337 @@
+{
+  "module": "M5",
+  "requirement_file": "requirements/REQ-AUDIO.md",
+  "prompt_version": "testcase.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "generated_at": "2026-11-29T10:41:32.996Z",
+  "test_cases": [
+    {
+      "test_id": "TC-M5-01",
+      "requirement_id": "REQ-AUDIO-001",
+      "title": "No audio sources means no audio stream",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META",
+        "AUDIO"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 2,
+        "tolerance_seconds": 0.1,
+        "fps": 25,
+        "frame_checks": [],
+        "audio": {
+          "present": false,
+          "frequency_tolerance_hz": 20,
+          "audible_ranges": [],
+          "silent_ranges": []
+        }
+      }
+    },
+    {
+      "test_id": "TC-M5-02",
+      "requirement_id": "REQ-AUDIO-002",
+      "title": "keepSourceAudio: true keeps audio of video layers",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META",
+        "AUDIO"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4"
+              }
+            ]
+          }
+        ],
+        "keepSourceAudio": true
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 2,
+        "tolerance_seconds": 0.1,
+        "fps": 25,
+        "frame_checks": [],
+        "audio": {
+          "present": true,
+          "frequency_hz": 440,
+          "frequency_tolerance_hz": 20,
+          "audible_ranges": [],
+          "silent_ranges": []
+        }
+      }
+    },
+    {
+      "test_id": "TC-M5-03",
+      "requirement_id": "REQ-AUDIO-003",
+      "title": "Background audio file adds an audio track for the whole video",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META",
+        "AUDIO"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4"
+              }
+            ]
+          }
+        ],
+        "audioFile": "tone_440_5s.wav"
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 2,
+        "tolerance_seconds": 0.1,
+        "fps": 25,
+        "frame_checks": [],
+        "audio": {
+          "present": true,
+          "frequency_hz": 440,
+          "frequency_tolerance_hz": 20,
+          "audible_ranges": [],
+          "silent_ranges": []
+        }
+      }
+    },
+    {
+      "test_id": "TC-M5-04",
+      "requirement_id": "REQ-AUDIO-004",
+      "title": "Loop background audio repeats until the end of the video",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META",
+        "AUDIO"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4"
+              }
+            ]
+          }
+        ],
+        "audioFile": "tone_440_5s.wav",
+        "loopAudio": true
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 2,
+        "tolerance_seconds": 0.1,
+        "fps": 25,
+        "frame_checks": [],
+        "audio": {
+          "present": true,
+          "mean_volume_min_db": -9.03,
+          "mean_volume_max_db": -6.02,
+          "frequency_hz": 440,
+          "frequency_tolerance_hz": 20,
+          "audible_ranges": [],
+          "silent_ranges": []
+        }
+      }
+    },
+    {
+      "test_id": "TC-M5-05",
+      "requirement_id": "REQ-AUDIO-005",
+      "title": "Arbitrary audio tracks with start offset",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META",
+        "AUDIO"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4"
+              }
+            ]
+          }
+        ],
+        "audioTracks": [
+          {
+            "fixture": "tone_440_5s.wav",
+            "start": 1
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 2,
+        "tolerance_seconds": 0.1,
+        "fps": 25,
+        "frame_checks": [],
+        "audio": {
+          "present": true,
+          "frequency_hz": 440,
+          "frequency_tolerance_hz": 20,
+          "audible_ranges": [
+            {
+              "start": 1.2,
+              "end": 1.8
+            }
+          ],
+          "silent_ranges": [
+            {
+              "start": 0.1,
+              "end": 0.8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "TC-M5-06",
+      "requirement_id": "REQ-AUDIO-006",
+      "title": "Output volume scales the final mixed audio",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META",
+        "AUDIO"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4"
+              }
+            ]
+          }
+        ],
+        "audioFile": "tone_440_5s.wav",
+        "outputVolume": 0.5
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 2,
+        "tolerance_seconds": 0.1,
+        "fps": 25,
+        "frame_checks": [],
+        "audio": {
+          "present": true,
+          "mean_volume_min_db": -10.03,
+          "mean_volume_max_db": -7.02,
+          "frequency_hz": 440,
+          "frequency_tolerance_hz": 20,
+          "audible_ranges": [],
+          "silent_ranges": []
+        }
+      }
+    },
+    {
+      "test_id": "TC-M5-07",
+      "requirement_id": "REQ-AUDIO-007",
+      "title": "Mix volume sets the relative weight of audio streams",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META",
+        "AUDIO"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4"
+              }
+            ]
+          }
+        ],
+        "audioTracks": [
+          {
+            "fixture": "tone_440_5s.wav",
+            "mixVolume": 0.5
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 2,
+        "tolerance_seconds": 0.1,
+        "fps": 25,
+        "frame_checks": [],
+        "audio": {
+          "present": true,
+          "mean_volume_min_db": -9.53,
+          "mean_volume_max_db": -6.52,
+          "frequency_hz": 440,
+          "frequency_tolerance_hz": 20,
+          "audible_ranges": [],
+          "silent_ranges": []
+        }
+      }
+    },
+    {
+      "test_id": "TC-M5-08",
+      "requirement_id": "REQ-AUDIO-008",
+      "title": "Missing audio file stops with a non-zero exit code",
+      "type": "negative",
+      "oracles": [
+        "EXIT"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "video",
+                "fixture": "red_2s.mp4"
+              }
+            ]
+          }
+        ],
+        "audioFile": "nonexistent.wav"
+      },
+      "expected": {
+        "exit_code": 1,
+        "tolerance_seconds": 0.1,
+        "frame_checks": []
+      }
+    }
+  ]
+}

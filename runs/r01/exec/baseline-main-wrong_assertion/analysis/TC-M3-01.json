@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M3-01",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:44:27.906Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "duration_seconds: expected 2.5, actual 1.52",
+      "frame color at 0.75s: expected #0000FF, actual #0000FD"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration and frame color in fill-color layer",
+      "steps": [
+        "Create an edit spec with a fill-color layer covering the whole frame",
+        "Run the test case"
+      ],
+      "expected": "A video of duration 2.5 seconds with a blue (#0000FF) fill-color layer covering the whole frame",
+      "actual": "A video of duration 1.52 seconds with a slightly off-blue (#0000FD) fill-color layer covering the whole frame"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  outPath: '/app/runs/r01/out/TC-M2-01.mp4',
+  width: 640,
+  height: 480,
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      layers: [
+        {
+          type: 'video',
+          path: 'fixtures/videos/red_2s.mp4',
+        },
+      ],
+    },
+  ],
+}

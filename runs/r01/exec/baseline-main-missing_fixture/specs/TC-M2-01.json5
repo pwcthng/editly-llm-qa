@@ -1,0 +1,20 @@
+{
+  outPath: '/app/runs/r01/exec/baseline-main-missing_fixture/out/TC-M2-01.mp4',
+  width: 640,
+  height: 360,
+  fps: 25,
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      duration: 1,
+      layers: [
+        {
+          type: 'fill-color',
+          color: '#FF0000',
+        },
+      ],
+    },
+  ],
+}

@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M3-02",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:44:59.397Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 0.9,
+    "evidence": [
+      "expected duration: 2.5 seconds, actual duration: 1.52 seconds",
+      "frame color at 0.2s and 1.3s is off by 3 units"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration and frame color",
+      "steps": [
+        "Run the test case TC-M3-02 with the specified edit spec",
+        "Observe the output video"
+      ],
+      "expected": "A video of duration 2.5 seconds with a red image layer that remains still for the entire duration",
+      "actual": "A video of duration 1.52 seconds with a red image layer that remains still for the entire duration, but the frame color is off by 3 units"
+    }
+  }
+}

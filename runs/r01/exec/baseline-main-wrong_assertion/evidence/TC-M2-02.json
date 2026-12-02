@@ -1,0 +1,103 @@
+{
+  "test_id": "TC-M2-02",
+  "run_id": "r01",
+  "exec": "baseline-main-wrong_assertion",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "wrong_assertion",
+  "testcase": {
+    "test_id": "TC-M2-02",
+    "requirement_id": "REQ-OUTPUT-002",
+    "title": "explicit fps 30 overrides a 25 fps source",
+    "type": "positive",
+    "oracles": [
+      "EXIT",
+      "META"
+    ],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 30,
+      "outFormat": "mp4",
+      "clips": [
+        {
+          "layers": [
+            {
+              "type": "video",
+              "fixture": "red_2s.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 2,
+      "tolerance_seconds": 0.1,
+      "fps": 30,
+      "frame_checks": []
+    }
+  },
+  "spec": "{\n  outPath: '/app/runs/r01/exec/baseline-main-wrong_assertion/out/TC-M2-02.mp4',\n  width: 320,\n  height: 240,\n  fps: 30,\n  defaults: {\n    transition: null,\n  },\n  clips: [\n    {\n      layers: [\n        {\n          type: 'video',\n          path: 'fixtures/videos/red_2s.mp4',\n        },\n      ],\n    },\n  ],\n}\n",
+  "script": null,
+  "run": {
+    "test_id": "TC-M2-02",
+    "exit_code": 0,
+    "stdout": "ffmpeg version 5.1.9\nffprobe version 5.1.9\n320x240 30fps\n  0%  16%  33%  50%  66%  83% 100% Done with transition, switching to next transitionFromClip (1)\nNo more transitionFromClip, done\n\nDone. Output file can be found at:\n/app/runs/.cache/082860b0afe75d28/out.mp4\n",
+    "stderr": "",
+    "duration_ms": 930,
+    "output_path": "/app/runs/.cache/082860b0afe75d28/out.mp4",
+    "timed_out": false,
+    "spec_path": "/app/runs/r01/exec/baseline-main-wrong_assertion/specs/TC-M2-02.json5",
+    "editly_ref": "main",
+    "editly_commit": "dc46674052eacd15ef6e0f563a58eb378b3804ad",
+    "cache_key": "082860b0afe75d28",
+    "cached": false
+  },
+  "meta": null,
+  "assertions": [
+    {
+      "test_id": "TC-M2-02",
+      "layer": "EXIT",
+      "name": "exit_code",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "test_id": "TC-M2-02",
+      "layer": "META",
+      "name": "decodable",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "test_id": "TC-M2-02",
+      "layer": "META",
+      "name": "duration",
+      "expected": {
+        "seconds": 3,
+        "tolerance": 0.1
+      },
+      "actual": 2,
+      "passed": false
+    },
+    {
+      "test_id": "TC-M2-02",
+      "layer": "META",
+      "name": "fps",
+      "expected": {
+        "fps": 30,
+        "tolerance": 0.01
+      },
+      "actual": 30,
+      "passed": true
+    }
+  ],
+  "frames": [],
+  "audio": null,
+  "failure_messages": [
+    "QcAssertionError: QcAssertionError: 1 assertion(s) failed\n  [META] duration: expected {\"seconds\":3,\"tolerance\":0.1}, actual 2\n    at assertAll (/app/src/validators/assert.ts:49:30)\n    at /app/tests/baseline/harness.ts:17:9\n    at file:///app/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+  ]
+}

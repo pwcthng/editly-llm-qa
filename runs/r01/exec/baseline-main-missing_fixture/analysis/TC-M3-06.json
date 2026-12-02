@@ -1,0 +1,26 @@
+{
+  "test_id": "TC-M3-06",
+  "suite": "baseline",
+  "editly_ref": "main",
+  "fault": "missing_fixture",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:30:37.332Z",
+  "analysis": {
+    "category": "media_input_error",
+    "confidence": 1,
+    "evidence": [
+      "fixtures/__missing__/videos/red_2s.mp4: No such file or directory"
+    ],
+    "bug_report": {
+      "title": "Missing input media file",
+      "steps": [
+        "Run the test case TC-M3-06 with the specified edit spec",
+        "Expect the test to pass with the expected output"
+      ],
+      "expected": "The test should pass with the expected output",
+      "actual": "The test failed with an exit code of 1 and an error indicating that the input media file 'fixtures/__missing__/videos/red_2s.mp4' does not exist"
+    }
+  }
+}

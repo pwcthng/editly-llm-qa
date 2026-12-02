@@ -1,0 +1,27 @@
+{
+  "test_id": "TC-M1-01",
+  "suite": "generated",
+  "editly_ref": "main",
+  "fault": "missing_ffmpeg",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:30:07.047Z",
+  "analysis": {
+    "category": "environment_error",
+    "confidence": 1,
+    "evidence": [
+      "ffmpeg: ExecaError: Command failed with ENOENT: /nonexistent/ffmpeg -version",
+      "spawn /nonexistent/ffmpeg ENOENT"
+    ],
+    "bug_report": {
+      "title": "FFmpeg executable not found",
+      "steps": [
+        "Run the test case TC-M1-01",
+        "Check the environment where Editly is running"
+      ],
+      "expected": "Editly should find and use the ffmpeg executable to process video files",
+      "actual": "Editly failed to find the ffmpeg executable at /nonexistent/ffmpeg"
+    }
+  }
+}

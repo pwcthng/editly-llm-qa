@@ -1,0 +1,32 @@
+[
+  {
+    "test_id": "TC-M2-06",
+    "layer": "EXIT",
+    "name": "exit_code",
+    "expected": 0,
+    "actual": 0,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M2-06",
+    "layer": "META",
+    "name": "decodable",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M2-06",
+    "layer": "META",
+    "name": "size",
+    "expected": {
+      "width": 320,
+      "height": 320
+    },
+    "actual": {
+      "width": 320,
+      "height": 320
+    },
+    "passed": true
+  }
+]

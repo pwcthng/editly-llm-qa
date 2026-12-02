@@ -1,0 +1,4 @@
+run_id,testcase_total,testcase_valid,testcase_minor_fix,testcase_rejected,testcase_validity,requirement_coverage,scripts_total,executable_rate,manual_fix_rate,mutation_detection_rate_a,mutation_detection_rate_b,false_positive_rate_a,false_positive_rate_b,classification_accuracy,classified_failures,llm_calls,llm_tokens,llm_latency_ms,render_ms
+r01,35,16,10,9,0.7429,0.7429,26,0.9615,0.0385,1,0.3333,0,0,0.7018,171,202,528261,6876952,432428
+mean,35,16,10,9,0.7429,0.7429,26,0.9615,0.0385,1,0.3333,0,0,0.7018,171,202,528261,6876952,432428
+std,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

@@ -1,0 +1,25 @@
+{
+  "test_id": "TC-M1-05",
+  "suite": "baseline",
+  "editly_ref": "mut-01",
+  "prompt_version": "failure.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "analyzed_at": "2026-11-29T18:52:27.205Z",
+  "analysis": {
+    "category": "rendering_defect",
+    "confidence": 1,
+    "evidence": [
+      "actual duration 1.52 seconds, expected 1 second within tolerance of 0.1 seconds"
+    ],
+    "bug_report": {
+      "title": "Incorrect video duration after cutting clip",
+      "steps": [
+        "Create an edit spec with a video clip and specify cutFrom and cutTo values.",
+        "Run the editly tool with the provided spec."
+      ],
+      "expected": "The output video should have a duration of 1 second.",
+      "actual": "The output video has a duration of 1.52 seconds."
+    }
+  }
+}

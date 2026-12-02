@@ -1,0 +1,213 @@
+{
+  "module": "M3",
+  "requirement_file": "requirements/REQ-LAYER.md",
+  "prompt_version": "testcase.v1",
+  "model": "qwen2.5-coder:7b",
+  "attempts": 1,
+  "generated_at": "2026-11-29T10:38:24.122Z",
+  "test_cases": [
+    {
+      "test_id": "TC-M3-01",
+      "requirement_id": "REQ-LAYER-001",
+      "title": "fill-color layer fills the whole frame",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META",
+        "FRAME"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "fill-color",
+                "color": "#00FF00"
+              }
+            ],
+            "duration": 2
+          }
+        ],
+        "width": 320,
+        "height": 240,
+        "fps": 25
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 2,
+        "tolerance_seconds": 0.1,
+        "width": 320,
+        "height": 240,
+        "fps": 25,
+        "frame_checks": [
+          {
+            "time": 1,
+            "region": "center",
+            "color": "#00FF00",
+            "tolerance": 20
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TC-M3-02",
+      "requirement_id": "REQ-LAYER-002",
+      "title": "image layer shows a still image",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META",
+        "FRAME"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "image",
+                "fixture": "red.png"
+              }
+            ],
+            "duration": 2
+          }
+        ],
+        "width": 320,
+        "height": 240,
+        "fps": 25
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 2,
+        "tolerance_seconds": 0.1,
+        "width": 320,
+        "height": 240,
+        "fps": 25,
+        "frame_checks": [
+          {
+            "time": 1,
+            "region": "center",
+            "color": "#FF0000",
+            "tolerance": 20
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TC-M3-03",
+      "requirement_id": "REQ-LAYER-003",
+      "title": "title layer renders text",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META",
+        "FRAME"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "title",
+                "text": "Hello"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 2,
+        "tolerance_seconds": 0.1,
+        "width": 320,
+        "height": 240,
+        "fps": 25,
+        "frame_checks": [
+          {
+            "time": 1,
+            "region": "center",
+            "color": "#FFFFFF",
+            "tolerance": 20
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TC-M3-04",
+      "requirement_id": "REQ-LAYER-004",
+      "title": "Layer stacking order",
+      "type": "positive",
+      "oracles": [
+        "EXIT",
+        "META",
+        "FRAME"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "fill-color",
+                "color": "#00FF00"
+              }
+            ]
+          },
+          {
+            "layers": [
+              {
+                "type": "fill-color",
+                "color": "#0000FF"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 0,
+        "duration_seconds": 2,
+        "tolerance_seconds": 0.1,
+        "width": 320,
+        "height": 240,
+        "fps": 25,
+        "frame_checks": [
+          {
+            "time": 1,
+            "region": "center",
+            "color": "#0000FF",
+            "tolerance": 20
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TC-M3-05",
+      "requirement_id": "REQ-LAYER-005",
+      "title": "Unknown layer type",
+      "type": "negative",
+      "oracles": [
+        "EXIT"
+      ],
+      "input": {
+        "outFormat": "mp4",
+        "clips": [
+          {
+            "layers": [
+              {
+                "type": "fill-color",
+                "color": "#00FF00"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_code": 1,
+        "tolerance_seconds": 0.1,
+        "frame_checks": []
+      }
+    }
+  ]
+}

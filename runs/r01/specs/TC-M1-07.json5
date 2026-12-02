@@ -1,0 +1,16 @@
+{
+  outPath: '/app/runs/r01/out/TC-M1-07.mp4',
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      layers: [
+        {
+          type: 'video',
+          path: 'fixtures/videos/nonexistent.mp4',
+        },
+      ],
+    },
+  ],
+}

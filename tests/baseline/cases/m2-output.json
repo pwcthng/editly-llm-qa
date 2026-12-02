@@ -1,0 +1,179 @@
+[
+  {
+    "test_id": "TC-M2-01",
+    "requirement_id": "REQ-OUTPUT-001",
+    "title": "explicit 640x360 at 25 fps",
+    "type": "positive",
+    "oracles": ["EXIT", "META"],
+    "input": {
+      "width": 640,
+      "height": 360,
+      "fps": 25,
+      "clips": [{ "duration": 1, "layers": [{ "type": "fill-color", "color": "#FF0000" }] }]
+    },
+    "expected": { "exit_code": 0, "duration_seconds": 1, "width": 640, "height": 360, "fps": 25 }
+  },
+  {
+    "test_id": "TC-M2-02",
+    "requirement_id": "REQ-OUTPUT-002",
+    "title": "explicit fps 30 overrides a 25 fps source",
+    "type": "positive",
+    "oracles": ["EXIT", "META"],
+    "input": {
+      "width": 320,
+      "height": 240,
+      "fps": 30,
+      "clips": [{ "layers": [{ "type": "video", "fixture": "red_2s.mp4" }] }]
+    },
+    "expected": { "exit_code": 0, "duration_seconds": 2, "fps": 30 }
+  },
+  {
+    "test_id": "TC-M2-03",
+    "requirement_id": "REQ-OUTPUT-003",
+    "title": "fps defaults to the first video (30 fps)",
+    "type": "positive",
+    "oracles": ["EXIT", "META"],
+    "input": {
+      "clips": [
+        { "layers": [{ "type": "video", "fixture": "blue_2s_30fps.mp4" }] },
+        { "duration": 1, "layers": [{ "type": "fill-color", "color": "#FF0000" }] }
+      ]
+    },
+    "expected": { "exit_code": 0, "duration_seconds": 3, "fps": 30 }
+  },
+  {
+    "test_id": "TC-M2-04",
+    "requirement_id": "REQ-OUTPUT-004",
+    "title": "size defaults to the first video (640x360)",
+    "type": "positive",
+    "oracles": ["EXIT", "META"],
+    "input": {
+      "clips": [{ "layers": [{ "type": "video", "fixture": "blue_2s_30fps.mp4" }] }]
+    },
+    "expected": { "exit_code": 0, "width": 640, "height": 360 }
+  },
+  {
+    "test_id": "TC-M2-05",
+    "requirement_id": "REQ-OUTPUT-005",
+    "title": "width 320 keeps the 16:9 aspect of the first video",
+    "type": "boundary",
+    "oracles": ["EXIT", "META"],
+    "input": {
+      "width": 320,
+      "clips": [{ "layers": [{ "type": "video", "fixture": "blue_2s_30fps.mp4" }] }]
+    },
+    "expected": { "exit_code": 0, "width": 320, "height": 180 }
+  },
+  {
+    "test_id": "TC-M2-06",
+    "requirement_id": "REQ-OUTPUT-005",
+    "title": "width only without video gives a square output",
+    "type": "boundary",
+    "oracles": ["EXIT", "META"],
+    "input": {
+      "width": 320,
+      "fps": 25,
+      "clips": [{ "duration": 1, "layers": [{ "type": "fill-color", "color": "#0000FF" }] }]
+    },
+    "expected": { "exit_code": 0, "width": 320, "height": 320 }
+  },
+  {
+    "test_id": "TC-M2-07",
+    "requirement_id": "REQ-OUTPUT-007",
+    "title": "contain letterboxes a wide video with black bars",
+    "type": "positive",
+    "oracles": ["EXIT", "META", "FRAME"],
+    "input": {
+      "width": 320,
+      "height": 320,
+      "fps": 25,
+      "clips": [
+        {
+          "layers": [{ "type": "video", "fixture": "magenta_wide_2s.mp4", "resizeMode": "contain" }]
+        }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "width": 320,
+      "height": 320,
+      "frame_checks": [
+        { "time": 1, "region": "center", "color": "#FF00FF" },
+        { "time": 1, "region": "top", "color": "#000000" },
+        { "time": 1, "region": "bottom", "color": "#000000" }
+      ]
+    }
+  },
+  {
+    "test_id": "TC-M2-08",
+    "requirement_id": "REQ-OUTPUT-008",
+    "title": "cover fills the whole frame with a wide video",
+    "type": "positive",
+    "oracles": ["EXIT", "META", "FRAME"],
+    "input": {
+      "width": 320,
+      "height": 320,
+      "fps": 25,
+      "clips": [
+        { "layers": [{ "type": "video", "fixture": "magenta_wide_2s.mp4", "resizeMode": "cover" }] }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "width": 320,
+      "height": 320,
+      "frame_checks": [
+        { "time": 1, "region": "center", "color": "#FF00FF" },
+        { "time": 1, "region": "top", "color": "#FF00FF" },
+        { "time": 1, "region": "bottom", "color": "#FF00FF" }
+      ]
+    }
+  },
+  {
+    "test_id": "TC-M2-09",
+    "requirement_id": "REQ-OUTPUT-009",
+    "title": "stretch fills the whole frame with a wide image",
+    "type": "positive",
+    "oracles": ["EXIT", "META", "FRAME"],
+    "input": {
+      "width": 320,
+      "height": 320,
+      "fps": 25,
+      "clips": [
+        {
+          "duration": 1,
+          "layers": [{ "type": "image", "fixture": "magenta_wide.png", "resizeMode": "stretch" }]
+        }
+      ]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 1,
+      "frame_checks": [
+        { "time": 0.5, "region": "top", "color": "#FF00FF" },
+        { "time": 0.5, "region": "bottom", "color": "#FF00FF" }
+      ]
+    }
+  },
+  {
+    "test_id": "TC-M2-10",
+    "requirement_id": "REQ-OUTPUT-010",
+    "title": "GIF output at 160x120",
+    "type": "positive",
+    "oracles": ["EXIT", "META", "FRAME"],
+    "input": {
+      "width": 160,
+      "height": 120,
+      "outFormat": "gif",
+      "clips": [{ "duration": 1, "layers": [{ "type": "fill-color", "color": "#FF0000" }] }]
+    },
+    "expected": {
+      "exit_code": 0,
+      "duration_seconds": 1,
+      "tolerance_seconds": 0.15,
+      "width": 160,
+      "height": 120,
+      "frame_checks": [{ "time": 0.5, "color": "#FF0000" }]
+    }
+  }
+]

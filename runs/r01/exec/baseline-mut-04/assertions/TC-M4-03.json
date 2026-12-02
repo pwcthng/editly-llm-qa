@@ -1,0 +1,57 @@
+[
+  {
+    "test_id": "TC-M4-03",
+    "layer": "EXIT",
+    "name": "exit_code",
+    "expected": 0,
+    "actual": 0,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M4-03",
+    "layer": "META",
+    "name": "decodable",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M4-03",
+    "layer": "META",
+    "name": "duration",
+    "expected": {
+      "seconds": 4,
+      "tolerance": 0.1
+    },
+    "actual": 4,
+    "passed": true
+  },
+  {
+    "test_id": "TC-M4-03",
+    "layer": "FRAME",
+    "name": "color@1.9s:center",
+    "expected": {
+      "color": "#FF0000",
+      "tolerance": 20
+    },
+    "actual": {
+      "color": "#FC0000",
+      "distance": 3
+    },
+    "passed": true
+  },
+  {
+    "test_id": "TC-M4-03",
+    "layer": "FRAME",
+    "name": "color@2.1s:center",
+    "expected": {
+      "color": "#00FF00",
+      "tolerance": 20
+    },
+    "actual": {
+      "color": "#00FE00",
+      "distance": 1
+    },
+    "passed": true
+  }
+]

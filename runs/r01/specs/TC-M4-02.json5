@@ -1,0 +1,25 @@
+{
+  outPath: '/app/runs/r01/out/TC-M4-02.mp4',
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      transition: null,
+      layers: [
+        {
+          type: 'video',
+          path: 'fixtures/videos/red_2s.mp4',
+        },
+      ],
+    },
+    {
+      layers: [
+        {
+          type: 'video',
+          path: 'fixtures/videos/green_3s.mp4',
+        },
+      ],
+    },
+  ],
+}

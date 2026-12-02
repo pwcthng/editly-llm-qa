@@ -1,0 +1,34 @@
+[
+  {
+    "test_id": "TC-M3-05",
+    "layer": "EXIT",
+    "name": "exit_code",
+    "expected": 0,
+    "actual": 1,
+    "passed": false
+  },
+  {
+    "test_id": "TC-M3-05",
+    "layer": "FRAME",
+    "name": "color@0.5s:center",
+    "expected": {
+      "color": "#00FF00",
+      "tolerance": 20
+    },
+    "actual": null,
+    "passed": false,
+    "message": "no output file (exit_code=1)"
+  },
+  {
+    "test_id": "TC-M3-05",
+    "layer": "FRAME",
+    "name": "color@0.5s:top",
+    "expected": {
+      "color": "#00FF00",
+      "tolerance": 20
+    },
+    "actual": null,
+    "passed": false,
+    "message": "no output file (exit_code=1)"
+  }
+]

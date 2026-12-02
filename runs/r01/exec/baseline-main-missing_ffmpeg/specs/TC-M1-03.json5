@@ -1,0 +1,19 @@
+{
+  outPath: '/app/runs/r01/exec/baseline-main-missing_ffmpeg/out/TC-M1-03.mp4',
+  width: 320,
+  height: 240,
+  fps: 25,
+  defaults: {
+    transition: null,
+  },
+  clips: [
+    {
+      layers: [
+        {
+          type: 'fill-color',
+          color: '#FFFF00',
+        },
+      ],
+    },
+  ],
+}

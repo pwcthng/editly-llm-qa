@@ -1,0 +1,14 @@
+{
+  "test_id": "TC-M1-06",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Caught error AssertionError [ERR_ASSERTION]: clip.layers must be an array with at least one layer.\n    at file:///app/editly/dist/index.js:1485:7\n    at Array.map (<anonymous>)\n    at new Configuration (file:///app/editly/dist/index.js:1482:30)\n    at Editly (file:///app/editly/dist/index.js:1870:18)\n    at file:///app/editly/dist/cli.js:166:9\n    at file:///app/editly/dist/cli.js:167:3\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n",
+  "duration_ms": 271,
+  "output_path": "/app/runs/.cache/1c36542a9a30531e/out.mp4",
+  "timed_out": false,
+  "spec_path": "runs/r01/specs/TC-M1-06.json5",
+  "editly_ref": "main",
+  "editly_commit": "dc46674052eacd15ef6e0f563a58eb378b3804ad",
+  "cache_key": "1c36542a9a30531e",
+  "cached": false
+}
