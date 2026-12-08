@@ -1,12 +1,11 @@
 # editly-llm-qa
 
-Pipeline AI-assisted QA dùng LLM để sinh test case, sinh test script, chạy [Editly](https://github.com/mifi/editly),
-xác minh media đầu ra và phân tích lỗi.
+  
 
 Project ứng dụng LLM trong tự động hóa được việc kiểm thử phần mềm  và xem nó tốt đến đâu so với các test  
-baseline đã được chuẩn bị trước (nhóm A `tests/baseline/`).
+baseline đã được chuẩn bị trước (nhóm A `tests/baseline/`).  
 
-Editly là hệ thống được kiểm thử (SUT), nằm trong submodule `editly/`
+Editly là hệ thống được kiểm thử (SUT) nằm trong submodule `editly/`
 
 ```text
 requirements/REQ-*.md ──LLM──▶ testcases/<M>.json ──review──▶ review.json
@@ -38,7 +37,7 @@ docker compose run --rm qc smoke   # render 1 spec bằng Editly và validate
 
 ### Chạy Ollama trên máy host
 
-Không nên chạy Ollama trong Docker vì sẽ không sử dụng được tài nguyên từ gpu của máy cho việc chạy LLM, Docker chỉ dùng cpu nên mô hình chạy sẽ rất chậm. 
+Lưu ý không nên chạy Ollama trong Docker vì sẽ không sử dụng được GPU của máy khiến cho tốc độ phản hồi rất chậm
 
 ```bash
 brew install ollama             # Linux: curl -fsSL https://ollama.com/install.sh | sh
@@ -48,9 +47,14 @@ curl -s localhost:11434/api/version
 ollama ps                       # cột PROCESSOR là 100% GPU khi model đang chạy
 ```
 
-Trong file`.env` nên giữ `LLM_BASE_URL=http://localhost:11434` . Trong container `qc` địa chỉ này tự đổi thành
-`host.docker.internal`. `OLLAMA_HOST=0.0.0.0` là bắt buộc để container gọi được vào Ollama trên host.
-`OLLAMA_NUM_PARALLEL` nên khớp số luồng của `scripts/analyze-parallel.sh`.
+Trong file`.env` nên giữ `LLM_BASE_URL=http://localhost:11434` 
+
+Trong container `qc` địa chỉ này tự đổi thành
+`host.docker.internal`
+
+`OLLAMA_HOST=0.0.0.0` là bắt buộc để container gọi được vào Ollama trên host
+
+`OLLAMA_NUM_PARALLEL` nên khớp số luồng của `scripts/analyze-parallel.sh` (tùy vào máy tính sử dụng bao nhiêu threads)
 
 Submodule đang trỏ tới `mifi/editly`. Để dùng bản fork chứa các branch mutation:
 
@@ -59,9 +63,7 @@ git submodule set-url editly <fork-url>
 bash scripts/create-mutations.sh --push origin   # tạo lại mut-* từ mutations/*.patch và push lên fork
 ```
 
-## Quy trình một lần chạy
-
-Mọi lệnh chạy qua `docker compose run --rm qc <command>`:
+## Quy trình chạy
 
 ```bash
 docker compose run --rm qc gen-cases   --req requirements/REQ-TIMELINE.md requirements/REQ-OUTPUT.md requirements/REQ-AUDIO.md --run r01
@@ -128,9 +130,7 @@ runs/
 | Resource Usage                 | số lần gọi LLM, token, latency, thời gian render không tính cache                                                 |
 
 
-Test có trạng thái `error` (lỗi ngoài `QcAssertionError`) bị tính là không chạy được, không tính vào false positive.
-
-## Mutation và lỗi cài
+## Mutations
 
 
 | Ground truth                                                          | Cách tạo                                      | Category             |
@@ -143,7 +143,7 @@ Test có trạng thái `error` (lỗi ngoài `QcAssertionError`) bị tính là 
 | `--fault missing_ffmpeg`                                              | runner đặt `ffmpegPath` không tồn tại         | environment\_error   |
 
 
-## Phát triển trên host
+## Development
 
 ```bash
 pnpm install
@@ -153,11 +153,11 @@ pnpm lint && pnpm typecheck
 pnpm cli <command>     # chạy CLI bằng tsx
 ```
 
-Render Editly trên host cần build được `canvas` và `gl`; nên dùng Docker cho mọi lệnh `test`.
+Render Editly trên host cần build được `canvas` và `gl` do đó nên chạy Docker mỗi lần test
 
-##  Note
+## Note
 
 - Harness luôn đặt `defaults.transition = null` (mặc định Editly là `random` 0.5 s) để thời lượng xác định.
 - Khi trộn từ 2 luồng audio trở lên Editly dùng `amix`, mức âm từng luồng giảm; test audio nên kiểm tra
 audible, silent, tần số thay vì dB tuyệt đối. `outputVolume` chỉ có tác dụng trong nhánh trộn này.
-- `resizeMode` mặc định của video là `contain-blur`. Dùng `contain` khi cần kiểm tra viền đen.
+- `resizeMode` mặc định của video là `contain-blur`. Dùng `contain` khi cần kiểm tra viền đen
